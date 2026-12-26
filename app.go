@@ -112,7 +112,8 @@ func (a *app) current() *config.Config {
 	return a.cfg
 }
 
-func (a *app) start() {
+// start returns once every host was contacted, or when stopping is closed.
+func (a *app) start(stopping <-chan struct{}) {
 	for _, m := range a.monitors {
 		a.wg.Go(func() { m.Run(a.ctx) })
 	}
@@ -121,6 +122,8 @@ func (a *app) start() {
 		select {
 		case <-m.Attempted():
 		case <-timeout:
+		case <-stopping:
+			return
 		}
 	}
 	summary := a.summary()

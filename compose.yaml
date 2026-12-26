@@ -1,0 +1,10 @@
+services:
+  logalert:
+    build: .    # once a tag is published: image: ghcr.io/loorisr/logalert:latest
+    container_name: logalert
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./config:/config:ro                # holds config.yaml
+    environment:
+      TZ: Europe/Paris

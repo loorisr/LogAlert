@@ -78,12 +78,15 @@ func run() int {
 		}
 		return 1
 	}
-	a.start()
-	<-signals
+	stopping := make(chan struct{})
 	go func() {
+		<-signals
+		close(stopping)
 		<-signals
 		os.Exit(1)
 	}()
+	a.start(stopping)
+	<-stopping
 	a.stop()
 	return 0
 }

@@ -1,0 +1,28 @@
+# LogAlert reads the configuration of LoggiFly v2.
+version: 2
+
+notifications:
+  apprise:
+    # Better: leave this out and set APPRISE_URL, or APPRISE_URL_FILE for a secret.
+    url: >-
+      pover://USERKEY@APPTOKEN,
+      mailtos://user:password@smtp.example.com?from=alert@example.com&to=me@example.com
+
+global:
+  defaults:
+    trigger_cooldown: 10
+  keywords:
+    - panic
+
+containers:
+  container_events: [crash, oom, unhealthy]
+  rules:
+    - container_name: "*"
+      keywords:
+        - keyword: fatal
+
+    - container_name: "vaultwarden"
+      keywords:
+        - regex: 'Username or password is incorrect.*IP: (?P<ip>[\d.]*\d)'
+          title_template: "Vaultwarden: failed login"
+          message_template: "From {{ ip }}"
