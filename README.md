@@ -19,11 +19,11 @@ Un seul binaire, sans Python, pour `linux/amd64`.
 
 ```sh
 mkdir config && cp config.example.yaml config/config.yaml   # puis modifiez-le
-docker compose up -d --build
+docker compose up -d
 ```
 
 **Si vous venez de LoggiFly**, gardez votre `config.yaml`, vos variables et vos volumes. Remplacez
-`image:` par `build:` (voir [`compose.yaml`](compose.yaml)) et supprimez la section `healthcheck:`, qui
+l'image par `ghcr.io/loorisr/logalert:latest` (voir [`compose.yaml`](compose.yaml)) et supprimez la section `healthcheck:`, qui
 lance Python : l'image a son propre contrôle de santé. Pour vérifier avant de basculer :
 
 ```sh
@@ -134,8 +134,8 @@ go run . help
 
 Les fichiers `testdata/*.json` contiennent les résultats de LoggiFly 2.2.0 et d'Apprise sur plusieurs
 centaines de cas ; les tests vérifient que LogAlert donne les mêmes. GitHub ne lance rien de lui-même.
-Démarré à la main (onglet Actions), le workflow passe les tests puis publie l'image `latest` sur
-`ghcr.io` ; pousser un tag `v1.2.3` publie aussi l'image `1.2.3`, sans les tests.
+Démarré à la main (onglet Actions), le workflow publie l'image `latest` sur `ghcr.io` ; pousser un
+tag `v1.2.3` publie aussi l'image `1.2.3`. Il ne lance pas les tests : passez-les avant, en local.
 
 ## Remerciements
 

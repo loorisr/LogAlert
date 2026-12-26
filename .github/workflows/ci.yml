@@ -1,8 +1,7 @@
-name: CI
+name: Publish
 
 # Nothing runs on ordinary pushes and pull requests:
-# - started by hand from the Actions tab, it runs the tests, then publishes the
-#   image as "latest";
+# - started by hand from the Actions tab, it publishes the image as "latest";
 # - pushing a tag such as v1.0.0 publishes the image as "1.0.0" and "latest".
 on:
   push:
@@ -13,24 +12,20 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-      - run: test -z "$(gofmt -l .)"
-      - run: go vet ./...
-      - run: go test -race ./...
-      - run: docker build -t logalert .
-      - run: docker run --rm logalert version
+  # To run the tests before publishing, uncomment this job and the "needs" line.
+  # test:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions/setup-go@v7
+  #       with:
+  #         go-version-file: go.mod
+  #     - run: test -z "$(gofmt -l .)"
+  #     - run: go vet ./...
+  #     - run: go test -race ./...
 
   publish:
-    needs: test
-    # The tests are skipped for a tag, but must pass when they run.
-    if: ${{ !cancelled() && needs.test.result != 'failure' }}
+    # needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read

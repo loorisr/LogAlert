@@ -1,6 +1,6 @@
 services:
   logalert:
-    build: .    # once a tag is published: image: ghcr.io/loorisr/logalert:latest
+    image: ghcr.io/loorisr/logalert:latest   # or, from the sources: build: .
     container_name: logalert
     restart: unless-stopped
     volumes:
