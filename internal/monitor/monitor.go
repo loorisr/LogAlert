@@ -109,7 +109,7 @@ func (m *Monitor) Run(ctx context.Context) {
 		case <-ctx.Done():
 		case <-time.After(delay):
 		}
-		delay = min(2*delay, time.Minute)
+		delay = min(2*delay, 30*time.Second)
 	}
 	m.readers.Wait()
 	m.mu.Lock()
@@ -133,10 +133,13 @@ func (m *Monitor) session(ctx context.Context, ready func()) error {
 	events := make(chan docker.Event, 256)
 	ended := make(chan error, 1)
 	subscribed := make(chan struct{})
-	var since time.Time
+	// After a disconnection, catch up with the events that were missed.
+	m.mu.Lock()
+	since := m.lastAlive
 	if m.lastEvent != 0 {
 		since = time.Unix(0, m.lastEvent+1)
 	}
+	m.mu.Unlock()
 	go func() {
 		ended <- m.client.Events(stream, dockerEvents, since, func() { close(subscribed) }, func(e docker.Event) {
 			select {
@@ -266,10 +269,15 @@ func (m *Monitor) sync(ctx context.Context, reload bool) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	for id, t := range m.byID {
-		if !slices.Contains(ids, id) {
-			t.mu.Lock()
-			t.sources[id].running = false
-			t.mu.Unlock()
+		if slices.Contains(ids, id) {
+			continue
+		}
+		t.mu.Lock()
+		t.sources[id].running = false
+		t.mu.Unlock()
+		// Removed while we were disconnected.
+		if _, err := m.client.Inspect(ctx, id); docker.IsNotFound(err) {
+			m.detach(t, id)
 		}
 	}
 	for _, id := range ids {
@@ -393,7 +401,8 @@ func (m *Monitor) handle(ctx context.Context, e docker.Event) {
 	if t == nil {
 		// Never seen running: the event itself describes the container.
 		a := e.Actor.Attributes
-		if t = m.register(ctx, newSnapshot(id, a["name"], a["image"], a)); t == nil {
+		m.register(ctx, newSnapshot(id, a["name"], a["image"], a))
+		if t = m.byID[id]; t == nil {
 			return
 		}
 	}

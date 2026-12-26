@@ -106,12 +106,13 @@ func Compose(cfg *config.Config, s config.Settings, c *render.Context) notify.Me
 func (d *Dispatcher) run(t trigger) {
 	d.submit(t.log, func(ctx context.Context) {
 		s := t.settings
-		if t.rule.ContainerAction != "" {
-			t.context.Action = t.action(ctx, t.rule.ContainerAction, t.context.ContainerName, config.Val(s.ContainerActionCooldown))
-		}
+		// Before the action, which writes other lines or removes the container.
 		var attachment *notify.Attachment
 		if config.Val(s.AttachLogfile) {
 			attachment = t.logfile(ctx)
+		}
+		if t.rule.ContainerAction != "" {
+			t.context.Action = t.action(ctx, t.rule.ContainerAction, t.context.ContainerName, config.Val(s.ContainerActionCooldown))
 		}
 		delivery := t.cfg.ForDelivery(s)
 		silent := config.Val(s.DisableTriggerNotifications)

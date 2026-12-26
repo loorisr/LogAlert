@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 )
 
@@ -24,9 +25,14 @@ const requestTimeout = 30 * time.Second
 
 // Client talks to one Docker host.
 type Client struct {
-	http    *http.Client
-	base    string
-	version string
+	http   *http.Client
+	base   string
+	server atomic.Pointer[server]
+}
+
+// server is what Connect learnt about the host.
+type server struct {
+	version string        // path prefix, like /v1.44
 	skew    time.Duration // clock of the host minus local clock
 }
 
@@ -67,6 +73,7 @@ func New(host, certs string) (*Client, error) {
 		DisableCompression:  true,
 	}
 	c := &Client{http: &http.Client{Transport: t}}
+	c.server.Store(&server{})
 	switch u.Scheme {
 	case "unix":
 		path := u.Host + u.Path
@@ -123,7 +130,7 @@ func loadTLS(certs, host string) (*tls.Config, error) {
 
 // do sends a request; the caller closes the body.
 func (c *Client) do(ctx context.Context, method, path string, query url.Values) (*http.Response, error) {
-	target := c.base + c.version + path
+	target := c.base + c.server.Load().version + path
 	if len(query) > 0 {
 		target += "?" + query.Encode()
 	}
@@ -172,21 +179,33 @@ func (c *Client) call(ctx context.Context, method, path string, query url.Values
 func (c *Client) Connect(ctx context.Context) error {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	c.version = ""
+	sent := time.Now()
 	resp, err := c.do(ctx, http.MethodGet, "/_ping", nil)
 	if err != nil {
+		// The daemon may have been replaced by an older one.
+		c.server.Store(&server{})
 		return err
 	}
 	defer resp.Body.Close()
-	c.version = apiVersion(resp.Header.Get("Api-Version"))
+	s := &server{version: apiVersion(resp.Header.Get("Api-Version"))}
 	if date, err := http.ParseTime(resp.Header.Get("Date")); err == nil {
-		c.skew = time.Until(date)
+		s.skew = clockSkew(date, sent, time.Now())
 	}
+	c.server.Store(s)
 	return nil
 }
 
+// clockSkew compares the date of a response, truncated to the second, with the
+// local clock. It is zero unless both clocks really differ.
+func clockSkew(date, sent, received time.Time) time.Duration {
+	if earliest := date.Sub(received); earliest > 0 {
+		return earliest
+	}
+	return min(0, date.Add(time.Second).Sub(sent))
+}
+
 // Now is the time on the Docker host, late by one second at most.
-func (c *Client) Now() time.Time { return time.Now().Add(c.skew) }
+func (c *Client) Now() time.Time { return time.Now().Add(c.server.Load().skew) }
 
 // Ping checks that the host still answers.
 func (c *Client) Ping(ctx context.Context) error {

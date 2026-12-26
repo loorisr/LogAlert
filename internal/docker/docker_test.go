@@ -165,3 +165,27 @@ func FuzzReadLogs(f *testing.F) {
 		_ = readLogs(bytes.NewReader(data), tty, func(time.Time, string) {})
 	})
 }
+
+func TestClockSkew(t *testing.T) {
+	at := func(s string) time.Time {
+		v, err := time.Parse(time.RFC3339Nano, "2026-01-02T03:04:"+s+"Z")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	for _, c := range []struct {
+		date, sent, received string
+		want                 time.Duration
+	}{
+		{"10", "10.1", "10.2", 0},
+		{"10", "10.99", "11.2", 0}, // answered just before the next second
+		{"10", "09.9", "10.1", 0},
+		{"15", "10", "10.5", 4500 * time.Millisecond},
+		{"05", "10", "10.5", -4 * time.Second},
+	} {
+		if got := clockSkew(at(c.date), at(c.sent), at(c.received)); got != c.want {
+			t.Errorf("%+v: got %v", c, got)
+		}
+	}
+}
