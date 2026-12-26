@@ -9,7 +9,7 @@ Un seul binaire, sans Python, pour `linux/amd64`.
 
 | Mesuré côte à côte¹  | LogAlert | LoggiFly 2.2.0 |
 |----------------------|---------:|---------------:|
-| Image à télécharger  |   4,4 Mo |        33,8 Mo |
+| Image à télécharger  |   4,6 Mo |        33,8 Mo |
 | Mémoire              |   6,7 Mo |          43 Mo |
 | CPU sur 30 s         |   0,36 s |         2,67 s |
 
@@ -133,7 +133,8 @@ go run . help
 ```
 
 Les fichiers `testdata/*.json` contiennent les résultats de LoggiFly 2.2.0 et d'Apprise sur plusieurs
-centaines de cas ; les tests vérifient que LogAlert donne les mêmes. Pousser un tag `v1.2.3` publie
+centaines de cas ; les tests vérifient que LogAlert donne les mêmes. GitHub ne lance rien de lui-même : les
+tests s'y démarrent à la main (onglet Actions), et pousser un tag `v1.2.3` publie
 l'image sur `ghcr.io`.
 
 ## Remerciements
