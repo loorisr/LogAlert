@@ -1,0 +1,4 @@
+/logalert
+/config/
+*.test
+*.out

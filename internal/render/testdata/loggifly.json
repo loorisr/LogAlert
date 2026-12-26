@@ -1,0 +1,3473 @@
+[
+ {
+  "name": "one",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "err"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 1,
+   "hostname": "h"
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'err' was found in web",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "2026-01-01 BOOM ERROR IN X.PY",
+    "message": "2026-01-01 BOOM ERROR IN X.PY"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "2026-...",
+    "message": "2026-..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "2026-01-01 …",
+    "message": "2026-01-01 …"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "2026-01...",
+    "message": "2026-01..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "2026-01-01",
+    "message": "2026-01-01"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "boom ERROR in x.py",
+    "message": "boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['2026-01-01', 'boom ERROR in x.py']",
+    "message": "['2026-01-01', 'boom ERROR in x.py']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "2026-",
+    "message": "2026-"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": " x.py",
+    "message": " x.py"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "none",
+    "message": "none"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "None",
+    "message": "None"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'err' / 'err' / ['err']",
+    "message": "'err' / 'err' / ['err']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "8",
+    "message": "8"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "2",
+    "message": "2"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:ERRa",
+    "message": "1:ERRa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py",
+    "message": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "16 2",
+    "message": "16 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "err",
+    "message": "err"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef h",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef h"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 None None",
+    "message": "None None 1 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False 2026-01-01 boom error in x.py",
+    "message": "False 2026-01-01 boom error in x.py"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "deep",
+    "message": "deep"
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "Err",
+    "message": "Err"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ },
+ {
+  "name": "two",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "a",
+    "b"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 1
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'a' and 'b' were found in web",
+    "message": "2026-01-01 boom ERROR in x.py"
+   }
+  ]
+ },
+ {
+  "name": "three",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "a",
+    "b",
+    "c"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 1,
+   "host_identifier": "srv1",
+   "hostname": "srv1"
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "[srv1] - The following keywords were found in web: 'a', 'b', 'c'",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "2026-01-01 BOOM ERROR IN X.PY",
+    "message": "2026-01-01 BOOM ERROR IN X.PY"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "2026-...",
+    "message": "2026-..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "2026-01-01 …",
+    "message": "2026-01-01 …"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "2026-01...",
+    "message": "2026-01..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "2026-01-01",
+    "message": "2026-01-01"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "boom ERROR in x.py",
+    "message": "boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['2026-01-01', 'boom ERROR in x.py']",
+    "message": "['2026-01-01', 'boom ERROR in x.py']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "2026-",
+    "message": "2026-"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": " x.py",
+    "message": " x.py"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "srv1",
+    "message": "srv1"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "srv1",
+    "message": "srv1"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'a', 'b', 'c' / 'a', 'b', 'c' / ['a', 'b', 'c']",
+    "message": "'a', 'b', 'c' / 'a', 'b', 'c' / ['a', 'b', 'c']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "8",
+    "message": "8"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "2",
+    "message": "2"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "True",
+    "message": "True"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:Aa, 2:Bb, 3:Ca",
+    "message": "1:Aa, 2:Bb, 3:Ca"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py",
+    "message": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "16 2",
+    "message": "16 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "a, b, c",
+    "message": "a, b, c"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef srv1",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef srv1"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 None None",
+    "message": "None None 1 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False 2026-01-01 boom error in x.py",
+    "message": "False 2026-01-01 boom error in x.py"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "deep",
+    "message": "deep"
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "A & B & C",
+    "message": "A & B & C"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ },
+ {
+  "name": "buf1",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "err"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 1,
+   "buffer_match_count": 1,
+   "buffer_elapsed_seconds": 5
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'err' was found 1 time within 5s in web",
+    "message": "2026-01-01 boom ERROR in x.py"
+   }
+  ]
+ },
+ {
+  "name": "buf3",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "err"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 7,
+   "buffer_match_count": 3,
+   "buffer_elapsed_seconds": 10
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'err' was found 3 times within 10s while collecting 7 log lines in web",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "2026-01-01 BOOM ERROR IN X.PY",
+    "message": "2026-01-01 BOOM ERROR IN X.PY"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "2026-...",
+    "message": "2026-..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "2026-01-01 …",
+    "message": "2026-01-01 …"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "2026-01...",
+    "message": "2026-01..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "2026-01-01",
+    "message": "2026-01-01"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "boom ERROR in x.py",
+    "message": "boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['2026-01-01', 'boom ERROR in x.py']",
+    "message": "['2026-01-01', 'boom ERROR in x.py']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "2026-",
+    "message": "2026-"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": " x.py",
+    "message": " x.py"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "none",
+    "message": "none"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "None",
+    "message": "None"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'err' / 'err' / ['err']",
+    "message": "'err' / 'err' / ['err']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "8",
+    "message": "8"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "2",
+    "message": "2"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:ERRa",
+    "message": "1:ERRa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py",
+    "message": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "16 2",
+    "message": "16 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "err",
+    "message": "err"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "3 10 7 None None",
+    "message": "3 10 7 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False 2026-01-01 boom error in x.py",
+    "message": "False 2026-01-01 boom error in x.py"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "deep",
+    "message": "deep"
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "Err",
+    "message": "Err"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ },
+ {
+  "name": "buf1x",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "err"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 2,
+   "buffer_match_count": 1,
+   "buffer_elapsed_seconds": 2
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'err' was found 1 time within 2s while collecting 2 log lines in web",
+    "message": "2026-01-01 boom ERROR in x.py"
+   }
+  ]
+ },
+ {
+  "name": "action",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web.1",
+   "monitor_type": "swarm",
+   "source_metadata": {
+    "target_name": "web.1",
+    "monitor_type": "swarm",
+    "container_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "container_name": "st_web.1.xyz",
+    "image": "nginx:1",
+    "service_name": "st_web",
+    "stack_name": "st",
+    "labels": null
+   },
+   "keywords_found": [
+    "err"
+   ],
+   "log_line": "2026-01-01 boom ERROR in x.py",
+   "time": 1767323045,
+   "buffer_line_count": 1,
+   "host_identifier": "manager@n1",
+   "container_action_type": "restart",
+   "container_action_string": "restart@db",
+   "container_action_target": "db",
+   "container_action_result_message": "db has been restarted!",
+   "container_action_succeeded": true
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "[manager@n1] - 'err' was found in web.1 (db has been restarted!)",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "2026-01-01 BOOM ERROR IN X.PY",
+    "message": "2026-01-01 BOOM ERROR IN X.PY"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "2026-...",
+    "message": "2026-..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "2026-01-01 …",
+    "message": "2026-01-01 …"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "2026-01...",
+    "message": "2026-01..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "2026-01-01",
+    "message": "2026-01-01"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "boom ERROR in x.py",
+    "message": "boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['2026-01-01', 'boom ERROR in x.py']",
+    "message": "['2026-01-01', 'boom ERROR in x.py']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "x.py",
+    "message": "x.py"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "2026-",
+    "message": "2026-"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": " x.py",
+    "message": " x.py"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "manager@n1",
+    "message": "manager@n1"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "manager@n1",
+    "message": "manager@n1"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'err' / 'err' / ['err']",
+    "message": "'err' / 'err' / ['err']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web.1",
+    "message": "web.1"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "8",
+    "message": "8"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "FalseFalse",
+    "message": "FalseFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "2",
+    "message": "2"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:ERRa",
+    "message": "1:ERRa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py",
+    "message": "2026-01-01 boom error in x.py|2026-01-01 Boom Error In X.Py"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "16 2",
+    "message": "16 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "err",
+    "message": "err"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match swarm web.1 nginx:1 ffffffffffff st_web st ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff None",
+    "message": "log_match swarm web.1 nginx:1 ffffffffffff st_web st ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 None None",
+    "message": "None None 1 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "restart restart@db db db has been restarted! True",
+    "message": "restart restart@db db db has been restarted! True"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False 2026-01-01 boom error in x.py",
+    "message": "False 2026-01-01 boom error in x.py"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "eb.1",
+    "message": "eb.1"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "deep",
+    "message": "deep"
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "2026-01-01 boom ERROR in x.py",
+    "message": "2026-01-01 boom ERROR in x.py"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "Err",
+    "message": "Err"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ },
+ {
+  "name": "json",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "err"
+   ],
+   "log_line": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}",
+   "time": 1767323045,
+   "buffer_line_count": 1,
+   "trigger_on": {
+    "count": 5,
+    "timeframe": 60
+   }
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'err' was found in web",
+    "message": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "{\"CTX\": {\"IP\": \"1.2.3.4\"}, \"F\": 1.5, \"LEVEL\": \"ERROR\", \"MSG\": \"HI THERE\", \"N\": 3, \"NUL\": NULL, \"OK\": TRUE, \"Q\": \"IT'S\", \"TAGS\": [\"A\", \"B\"], \"W\": 2.0}",
+    "message": "{\"CTX\": {\"IP\": \"1.2.3.4\"}, \"F\": 1.5, \"LEVEL\": \"ERROR\", \"MSG\": \"HI THERE\", \"N\": 3, \"NUL\": NULL, \"OK\": TRUE, \"Q\": \"IT'S\", \"TAGS\": [\"A\", \"B\"], \"W\": 2.0}"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "{\"ctx...",
+    "message": "{\"ctx..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "{\"ctx\": {\"i…",
+    "message": "{\"ctx\": {\"i…"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "{\"ctx\":...",
+    "message": "{\"ctx\":..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}",
+    "message": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "{\"ctx\":",
+    "message": "{\"ctx\":"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "2.0}",
+    "message": "2.0}"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "{\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}",
+    "message": "{\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['{\"ctx\":', '{\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it\\'s\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}']",
+    "message": "['{\"ctx\":', '{\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it\\'s\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "2.0}",
+    "message": "2.0}"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "{\"ctx",
+    "message": "{\"ctx"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": " 2.0}",
+    "message": " 2.0}"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "none",
+    "message": "none"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "None",
+    "message": "None"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'err' / 'err' / ['err']",
+    "message": "'err' / 'err' / ['err']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "n",
+    "message": "n"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "149",
+    "message": "149"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "29",
+    "message": "29"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}",
+    "message": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "{&#34;ctx&#34;: {&#34;ip&#34;: &#34;1.2.3.4&#34;}, &#34;f&#34;: 1.5, &#34;level&#34;: &#34;error&#34;, &#34;msg&#34;: &#34;hi there&#34;, &#34;n&#34;: 3, &#34;nul&#34;: null, &#34;ok&#34;: true, &#34;q&#34;: &#34;it&#39;s&#34;, &#34;tags&#34;: [&#34;a&#34;, &#34;b&#34;], &#34;w&#34;: 2.0}",
+    "message": "{&#34;ctx&#34;: {&#34;ip&#34;: &#34;1.2.3.4&#34;}, &#34;f&#34;: 1.5, &#34;level&#34;: &#34;error&#34;, &#34;msg&#34;: &#34;hi there&#34;, &#34;n&#34;: 3, &#34;nul&#34;: null, &#34;ok&#34;: true, &#34;q&#34;: &#34;it&#39;s&#34;, &#34;tags&#34;: [&#34;a&#34;, &#34;b&#34;], &#34;w&#34;: 2.0}"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "{",
+    "message": "{"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:ERRa",
+    "message": "1:ERRa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}|{\"Ctx\": {\"Ip\": \"1.2.3.4\"}, \"F\": 1.5, \"Level\": \"Error\", \"Msg\": \"Hi There\", \"N\": 3, \"Nul\": Null, \"Ok\": True, \"Q\": \"It'S\", \"Tags\": [\"A\", \"B\"], \"W\": 2.0}",
+    "message": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}|{\"Ctx\": {\"Ip\": \"1.2.3.4\"}, \"F\": 1.5, \"Level\": \"Error\", \"Msg\": \"Hi There\", \"N\": 3, \"Nul\": Null, \"Ok\": True, \"Q\": \"It'S\", \"Tags\": [\"A\", \"B\"], \"W\": 2.0}"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "-1 2",
+    "message": "-1 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "err",
+    "message": "err"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 5 60",
+    "message": "None None 1 5 60"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False {\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}",
+    "message": "False {\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "'err' was found in web",
+    "message": ""
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}",
+    "message": "{\"ctx\": {\"ip\": \"1.2.3.4\"}, \"f\": 1.5, \"level\": \"error\", \"msg\": \"hi there\", \"n\": 3, \"nul\": null, \"ok\": true, \"q\": \"it's\", \"tags\": [\"a\", \"b\"], \"w\": 2.0}"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "149",
+    "message": "149"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "Err",
+    "message": "Err"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   },
+   {
+    "template": "{{ json.ctx.ip }}",
+    "error": false,
+    "title": "1.2.3.4",
+    "message": "1.2.3.4"
+   },
+   {
+    "template": "{{ json['level'] }} {{ level }}",
+    "error": false,
+    "title": "error error",
+    "message": "error error"
+   },
+   {
+    "template": "{{ json.tags | join(', ') }}",
+    "error": false,
+    "title": "a, b",
+    "message": "a, b"
+   },
+   {
+    "template": "{{ json.get('missing','d') }} {{ json.get('level') }} {{ json.get('zz') }}",
+    "error": false,
+    "title": "d error None",
+    "message": "d error None"
+   },
+   {
+    "template": "{% for k,v in json.items() %}{{k}}={{v}};{% endfor %}",
+    "error": false,
+    "title": "ctx={'ip': '1.2.3.4'};f=1.5;level=error;msg=hi there;n=3;nul=None;ok=True;q=it's;tags=['a', 'b'];w=2.0;",
+    "message": "ctx={'ip': '1.2.3.4'};f=1.5;level=error;msg=hi there;n=3;nul=None;ok=True;q=it's;tags=['a', 'b'];w=2.0;"
+   },
+   {
+    "template": "{{ json.keys() | list }}",
+    "error": false,
+    "title": "['ctx', 'f', 'level', 'msg', 'n', 'nul', 'ok', 'q', 'tags', 'w']",
+    "message": "['ctx', 'f', 'level', 'msg', 'n', 'nul', 'ok', 'q', 'tags', 'w']"
+   },
+   {
+    "template": "{{ json.values() | list | length }}",
+    "error": false,
+    "title": "10",
+    "message": "10"
+   },
+   {
+    "template": "{{ json.ok }} {{ nul }}",
+    "error": false,
+    "title": "True None",
+    "message": "True None"
+   },
+   {
+    "template": "{{ json }}",
+    "error": false,
+    "title": "{'ctx': {'ip': '1.2.3.4'}, 'f': 1.5, 'level': 'error', 'msg': 'hi there', 'n': 3, 'nul': None, 'ok': True, 'q': \"it's\", 'tags': ['a', 'b'], 'w': 2.0}",
+    "message": "{'ctx': {'ip': '1.2.3.4'}, 'f': 1.5, 'level': 'error', 'msg': 'hi there', 'n': 3, 'nul': None, 'ok': True, 'q': \"it's\", 'tags': ['a', 'b'], 'w': 2.0}"
+   },
+   {
+    "template": "{{ json.tags }}",
+    "error": false,
+    "title": "['a', 'b']",
+    "message": "['a', 'b']"
+   },
+   {
+    "template": "{% if level == 'error' %}🚨{% else %}ℹ️{% endif %} {{ msg }}",
+    "error": false,
+    "title": "🚨 hi there",
+    "message": "🚨 hi there"
+   },
+   {
+    "template": "{{ json.n + 1 }} {{ n * 2 }} {{ n / 2 }}",
+    "error": false,
+    "title": "4 6 1.5",
+    "message": "4 6 1.5"
+   },
+   {
+    "template": "{{ json.f }} {{ w }} {{ w + 1 }}",
+    "error": false,
+    "title": "1.5 2.0 3.0",
+    "message": "1.5 2.0 3.0"
+   },
+   {
+    "template": "{{ 'x' ~ json.n }}",
+    "error": false,
+    "title": "x3",
+    "message": "x3"
+   },
+   {
+    "template": "{{ '%s-%s' | format(msg, level) }}",
+    "error": false,
+    "title": "hi there-error",
+    "message": "hi there-error"
+   },
+   {
+    "template": "{{ msg.split(' ')[1].upper() }}",
+    "error": false,
+    "title": "THERE",
+    "message": "THERE"
+   },
+   {
+    "template": "{{ json.a.b.c }}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ json.ctx['ip'].split('.')[0] }}",
+    "error": false,
+    "title": "1",
+    "message": "1"
+   },
+   {
+    "template": "{{ q }} {{ [q, msg] }}",
+    "error": false,
+    "title": "it's [\"it's\", 'hi there']",
+    "message": "it's [\"it's\", 'hi there']"
+   },
+   {
+    "template": "{{ tags[0] }}{{ tags[-1] }}",
+    "error": false,
+    "title": "ab",
+    "message": "ab"
+   },
+   {
+    "template": "{{ json.tags | length > 1 }}",
+    "error": false,
+    "title": "True",
+    "message": "True"
+   },
+   {
+    "template": "{{ n | int }} {{ '12' | int + 1 }} {{ f | round | int }}",
+    "error": false,
+    "title": "3 13 2",
+    "message": "3 13 2"
+   }
+  ]
+ },
+ {
+  "name": "regex",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "Regex: x"
+   ],
+   "log_line": "user bob from ",
+   "time": 1767323045,
+   "buffer_line_count": 1,
+   "regex": "user (?P<user>\\w+)( from (?P<ip>\\d+))?"
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'Regex: x' was found in web",
+    "message": "user bob from "
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "USER BOB FROM ",
+    "message": "USER BOB FROM "
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "user...",
+    "message": "user..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "user bob from ",
+    "message": "user bob from "
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "user...",
+    "message": "user..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "user bob from ",
+    "message": "user bob from "
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "user",
+    "message": "user"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "from",
+    "message": "from"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "bob from ",
+    "message": "bob from "
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['user', 'bob from ']",
+    "message": "['user', 'bob from ']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "'Regex: x' was found in web",
+    "message": ""
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "user ",
+    "message": "user "
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": "from ",
+    "message": "from "
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "none",
+    "message": "none"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "None",
+    "message": "None"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'Regex: x' / 'Regex: x' / ['Regex: x']",
+    "message": "'Regex: x' / 'Regex: x' / ['Regex: x']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "n",
+    "message": "n"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "14",
+    "message": "14"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "3",
+    "message": "3"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "user bob from ",
+    "message": "user bob from "
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "user bob from ",
+    "message": "user bob from "
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "u",
+    "message": "u"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:REGEX: Xa",
+    "message": "1:REGEX: Xa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "user bob from |User Bob From ",
+    "message": "user bob from |User Bob From "
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "-1 2",
+    "message": "-1 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "Regex: x",
+    "message": "Regex: x"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 None None",
+    "message": "None None 1 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False User bob from ",
+    "message": "False User bob from "
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "'Regex: x' was found in web",
+    "message": ""
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "user bob from ",
+    "message": "user bob from "
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "14",
+    "message": "14"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "Regex: X",
+    "message": "Regex: X"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   },
+   {
+    "template": "{{ user }} {{ ip }} {{ user.upper() }}",
+    "error": false,
+    "title": "bob None BOB",
+    "message": "bob None BOB"
+   },
+   {
+    "template": "{% if ip %}a{% else %}b{% endif %}",
+    "error": false,
+    "title": "b",
+    "message": "b"
+   }
+  ]
+ },
+ {
+  "name": "multi",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "x"
+   ],
+   "log_line": "line1\nline2 ERROR\n  at foo\tbar",
+   "time": 1767323045,
+   "buffer_line_count": 1
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'x' was found in web",
+    "message": "line1\nline2 ERROR\n  at foo\tbar"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "LINE1\nLINE2 ERROR\n  AT FOO\tBAR",
+    "message": "LINE1\nLINE2 ERROR\n  AT FOO\tBAR"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "line1...",
+    "message": "line1..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "line1\nline2…",
+    "message": "line1\nline2…"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "line1\nl...",
+    "message": "line1\nl..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "line1",
+    "message": "line1"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "line1\nline2",
+    "message": "line1\nline2"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "bar",
+    "message": "bar"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "line2 ERROR\n  at foo\tbar",
+    "message": "line2 ERROR\n  at foo\tbar"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['line1\\nline2', 'ERROR\\n  at foo\\tbar']",
+    "message": "['line1\\nline2', 'ERROR\\n  at foo\\tbar']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "foo\tbar",
+    "message": "foo\tbar"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "line1",
+    "message": "line1"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": "o\tbar",
+    "message": "o\tbar"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "none",
+    "message": "none"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "None",
+    "message": "None"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'x' / 'x' / ['x']",
+    "message": "'x' / 'x' / ['x']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "30",
+    "message": "30"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "6",
+    "message": "6"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "line1\n  line2 ERROR\n    at foo\tbar",
+    "message": "line1\n  line2 ERROR\n    at foo\tbar"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "line1\nline2 ERROR\n  at foo\tbar",
+    "message": "line1\nline2 ERROR\n  at foo\tbar"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "l",
+    "message": "l"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:Xa",
+    "message": "1:Xa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "line1\nline2 error\n  at foo\tbar|Line1\nLine2 Error\n  At Foo\tBar",
+    "message": "line1\nline2 error\n  at foo\tbar|Line1\nLine2 Error\n  At Foo\tBar"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "12 2",
+    "message": "12 2"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 None None",
+    "message": "None None 1 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False Line1\nline2 error\n  at foo\tbar",
+    "message": "False Line1\nline2 error\n  at foo\tbar"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "'x' was found in web",
+    "message": ""
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "line1 line2 ERROR   at foo\tbar",
+    "message": "line1 line2 ERROR   at foo\tbar"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "30",
+    "message": "30"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "X",
+    "message": "X"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ },
+ {
+  "name": "unicode",
+  "context": {
+   "notification_type": "log_match",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "keywords_found": [
+    "é"
+   ],
+   "log_line": "été ünï 🚨 <b>&",
+   "time": 1767323045,
+   "buffer_line_count": 1
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "'é' was found in web",
+    "message": "été ünï 🚨 <b>&"
+   },
+   {
+    "template": "{{ log_entry | upper }}",
+    "error": false,
+    "title": "ÉTÉ ÜNÏ 🚨 <B>&",
+    "message": "ÉTÉ ÜNÏ 🚨 <B>&"
+   },
+   {
+    "template": "{{ log_entry|truncate(8) }}",
+    "error": false,
+    "title": "été...",
+    "message": "été..."
+   },
+   {
+    "template": "{{ log_entry | truncate(12, True, '…') }}",
+    "error": false,
+    "title": "été ünï 🚨 <b>&",
+    "message": "été ünï 🚨 <b>&"
+   },
+   {
+    "template": "{{ log_entry | truncate(10, leeway=0) }}",
+    "error": false,
+    "title": "été...",
+    "message": "été..."
+   },
+   {
+    "template": "{{ log_entry.splitlines()[0] }}",
+    "error": false,
+    "title": "été ünï 🚨 <b>&",
+    "message": "été ünï 🚨 <b>&"
+   },
+   {
+    "template": "{{ log_entry.split(' ')[0] }}",
+    "error": false,
+    "title": "été",
+    "message": "été"
+   },
+   {
+    "template": "{{ log_entry.split() | last }}",
+    "error": false,
+    "title": "<b>&",
+    "message": "<b>&"
+   },
+   {
+    "template": "{{ log_entry.split(None, 1)[1] }}",
+    "error": false,
+    "title": "ünï 🚨 <b>&",
+    "message": "ünï 🚨 <b>&"
+   },
+   {
+    "template": "{{ log_entry.split(' ', 1) }}",
+    "error": false,
+    "title": "['été', 'ünï 🚨 <b>&']",
+    "message": "['été', 'ünï 🚨 <b>&']"
+   },
+   {
+    "template": "{{ log_entry.rsplit(' ', 1)[-1] }}",
+    "error": false,
+    "title": "<b>&",
+    "message": "<b>&"
+   },
+   {
+    "template": "{{ log_entry[:5] }}",
+    "error": false,
+    "title": "été ü",
+    "message": "été ü"
+   },
+   {
+    "template": "{{ log_entry[-5:] }}",
+    "error": false,
+    "title": " <b>&",
+    "message": " <b>&"
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "none",
+    "message": "none"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "None",
+    "message": "None"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "'é' / 'é' / ['é']",
+    "message": "'é' / 'é' / ['é']"
+   },
+   {
+    "template": "{% if 'ERROR' in log_entry %}y{% else %}n{% endif %}",
+    "error": false,
+    "title": "n",
+    "message": "n"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "{{ log_entry | length }}",
+    "error": false,
+    "title": "14",
+    "message": "14"
+   },
+   {
+    "template": "{{ log_entry | wordcount }}",
+    "error": false,
+    "title": "3",
+    "message": "3"
+   },
+   {
+    "template": "{{ log_entry | indent(2) }}",
+    "error": false,
+    "title": "été ünï 🚨 <b>&",
+    "message": "été ünï 🚨 <b>&"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ log_entry | e }}",
+    "error": false,
+    "title": "été ünï 🚨 &lt;b&gt;&amp;",
+    "message": "été ünï 🚨 &lt;b&gt;&amp;"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ log_entry | trim | lower | first }}",
+    "error": false,
+    "title": "é",
+    "message": "é"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "1:Éa",
+    "message": "1:Éa"
+   },
+   {
+    "template": "{{ (log_entry.lower()).strip('x') ~ '|' ~ log_entry.replace('e', 'E', 1).title() }}",
+    "error": false,
+    "title": "été ünï 🚨 <b>&|Été Ünï 🚨 <B>&",
+    "message": "été ünï 🚨 <b>&|Été Ünï 🚨 <B>&"
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ log_entry.find('E') }} {{ log_entry.count('o') }}",
+    "error": false,
+    "title": "-1 0",
+    "message": "-1 0"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "é",
+    "message": "é"
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None",
+    "message": "log_match container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None 1 None None",
+    "message": "None None 1 None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "None None None",
+    "message": "None None None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ log_entry.isdigit() }} {{ log_entry.capitalize() }}",
+    "error": false,
+    "title": "False Été ünï 🚨 <b>&",
+    "message": "False Été ünï 🚨 <b>&"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "{% if log_entry.lower().startswith('2026') and 'boom' in log_entry.split(' ')[1].lower() %}deep{% endif %}",
+    "error": false,
+    "title": "'é' was found in web",
+    "message": ""
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ log_entry | replace('\n', ' ') }}",
+    "error": false,
+    "title": "été ünï 🚨 <b>&",
+    "message": "été ünï 🚨 <b>&"
+   },
+   {
+    "template": "{{ log_entry | list | length }}",
+    "error": false,
+    "title": "14",
+    "message": "14"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "y",
+    "message": "y"
+   },
+   {
+    "template": "{{ log_entry | regex_foo }}{{",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "É",
+    "message": "É"
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ },
+ {
+  "name": "unknown",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "weird",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Event 'weird' for container web",
+    "message": ""
+   }
+  ]
+ },
+ {
+  "name": "ev_start",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "start",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' started",
+    "message": "Container 'web' was started."
+   }
+  ]
+ },
+ {
+  "name": "ev_stop",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "stop",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' stopped",
+    "message": "Container 'web' was stopped by a stop request."
+   }
+  ]
+ },
+ {
+  "name": "ev_die",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "die",
+   "time": 1767323045,
+   "exit_code": "137"
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' exited",
+    "message": "Container 'web' exited. Exit code: 137."
+   }
+  ]
+ },
+ {
+  "name": "ev_crash",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "crash",
+   "time": 1767323045,
+   "exit_code": "137"
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' crashed",
+    "message": "Container 'web' exited unexpectedly. Exit code: 137."
+   }
+  ]
+ },
+ {
+  "name": "ev_destroy",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "destroy",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' removed",
+    "message": "Container 'web' was removed."
+   }
+  ]
+ },
+ {
+  "name": "ev_healthy",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "healthy",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' entered healthy state",
+    "message": "Health status for container 'web' changed to healthy."
+   }
+  ]
+ },
+ {
+  "name": "ev_unhealthy",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "unhealthy",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' entered unhealthy state",
+    "message": "Health status for container 'web' changed to unhealthy."
+   }
+  ]
+ },
+ {
+  "name": "ev_starting",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "starting",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' entered starting state",
+    "message": "Health status for container 'web' changed to starting."
+   }
+  ]
+ },
+ {
+  "name": "ev_oom",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "oom",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "OOM event for container 'web'",
+    "message": "Container 'web' ran out of memory (OOM)."
+   }
+  ]
+ },
+ {
+  "name": "ev_kill",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "kill",
+   "time": 1767323045,
+   "signal": "15"
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' was killed",
+    "message": "Container 'web' was killed (signal: 15)."
+   }
+  ]
+ },
+ {
+  "name": "ev_create",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "create",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' was created",
+    "message": "Container 'web' was created."
+   }
+  ]
+ },
+ {
+  "name": "ev_restart",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "restart",
+   "time": 1767323045
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "Container 'web' was restarted",
+    "message": "Container 'web' was restarted."
+   }
+  ]
+ },
+ {
+  "name": "ev_die_action",
+  "context": {
+   "notification_type": "event",
+   "target_name": "web",
+   "monitor_type": "container",
+   "source_metadata": {
+    "target_name": "web",
+    "monitor_type": "container",
+    "container_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "container_name": "web",
+    "image": "nginx:1",
+    "service_name": null,
+    "stack_name": null,
+    "labels": null
+   },
+   "event": "die",
+   "time": 1767323045,
+   "host_identifier": "srv",
+   "exit_code": "0",
+   "container_action_type": "restart",
+   "container_action_string": "restart@db",
+   "container_action_target": "db",
+   "container_action_result_message": "db has been restarted!",
+   "container_action_succeeded": true
+  },
+  "cases": [
+   {
+    "template": "",
+    "error": false,
+    "title": "[srv] - Container 'web' exited (db has been restarted!)",
+    "message": "Container 'web' exited. Exit code: 0."
+   },
+   {
+    "template": "{{ undefined_var }}x",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{{ undefined_var | default('d') }}",
+    "error": false,
+    "title": "d",
+    "message": "d"
+   },
+   {
+    "template": "{{ host_identifier or 'none' }}",
+    "error": false,
+    "title": "srv",
+    "message": "srv"
+   },
+   {
+    "template": "{{ host_identifier }}",
+    "error": false,
+    "title": "srv",
+    "message": "srv"
+   },
+   {
+    "template": "{{ keywords }} / {{ keyword }} / {{ keywords_list }}",
+    "error": false,
+    "title": "None / None / []",
+    "message": "None / None / []"
+   },
+   {
+    "template": "{%- set x = container -%} {{ x }} {#- c.upper() -#}",
+    "error": false,
+    "title": "web",
+    "message": "web"
+   },
+   {
+    "template": "line\n{% if true %}\nx\n{% endif %}\nend\n",
+    "error": false,
+    "title": "line\n\nx\n\nend",
+    "message": "line\n\nx\n\nend"
+   },
+   {
+    "template": "{{ container_name.startswith('w') }}{{ container_name.endswith('zz') }}",
+    "error": false,
+    "title": "TrueFalse",
+    "message": "TrueFalse"
+   },
+   {
+    "template": "{{ '<a>' }}",
+    "error": false,
+    "title": "<a>",
+    "message": "<a>"
+   },
+   {
+    "template": "{{ keywords_list | length > 1 }}",
+    "error": false,
+    "title": "False",
+    "message": "False"
+   },
+   {
+    "template": "{% for k in keywords_list %}{{ loop.index }}:{{ k.upper() }}{{ loop.cycle('a','b') }}{% if not loop.last %}, {% endif %}{% endfor %}",
+    "error": false,
+    "title": "[srv] - Container 'web' exited (db has been restarted!)",
+    "message": ""
+   },
+   {
+    "template": "{{ ' x '.strip() }}{{ 'a.upper()' }}{{ \"it's }}\" }}",
+    "error": false,
+    "title": "xa.upper()it's }}",
+    "message": "xa.upper()it's }}"
+   },
+   {
+    "template": "{{ ', '.join(keywords_list) }}",
+    "error": false,
+    "title": "[srv] - Container 'web' exited (db has been restarted!)",
+    "message": ""
+   },
+   {
+    "template": "{{ date }} {{ time }} {{ datetime }}",
+    "error": false,
+    "title": "2026-01-02 03:04:05 2026-01-02 03:04:05",
+    "message": "2026-01-02 03:04:05 2026-01-02 03:04:05"
+   },
+   {
+    "template": "{{ notification_type }} {{ monitor_type }} {{ target_name }} {{ docker_image }} {{ container_id }} {{ service_name }} {{ stack_name }} {{ full_container_id }} {{ hostname }}",
+    "error": false,
+    "title": "event container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None",
+    "message": "event container web nginx:1 0123456789ab None None 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef None"
+   },
+   {
+    "template": "{{ buffer_match_count }} {{ buffer_elapsed_seconds }} {{ buffer_line_count }} {{ trigger_on_count }} {{ trigger_on_timeframe }}",
+    "error": false,
+    "title": "None None None None None",
+    "message": "None None None None None"
+   },
+   {
+    "template": "{{ container_action_type }} {{ container_action_string }} {{ container_action_target }} {{ container_action_result_message }} {{ container_action_succeeded }}",
+    "error": false,
+    "title": "restart restart@db db db has been restarted! True",
+    "message": "restart restart@db db db has been restarted! True"
+   },
+   {
+    "template": "{{ event }} {{ exit_code }} {{ signal }}{% if exit_code == '137' %} OOM?{% endif %}",
+    "error": false,
+    "title": "die 0 None",
+    "message": "die 0 None"
+   },
+   {
+    "template": "{% raw %}{{ x.upper() }}{% endraw %}",
+    "error": false,
+    "title": "{{ x.upper() }}",
+    "message": "{{ x.upper() }}"
+   },
+   {
+    "template": "{{ container.removeprefix('w').removesuffix('b') }}",
+    "error": false,
+    "title": "e",
+    "message": "e"
+   },
+   {
+    "template": "\\n{{ 'a\\nb' }}",
+    "error": false,
+    "title": "\\na\nb",
+    "message": "\\na\nb"
+   },
+   {
+    "template": "{{ 'x' if event else 'y' }}",
+    "error": false,
+    "title": "x",
+    "message": "x"
+   },
+   {
+    "template": "{% if %}",
+    "error": true,
+    "title": null,
+    "message": null
+   },
+   {
+    "template": "{{ keywords_list | join(' & ') | title }}",
+    "error": false,
+    "title": "[srv] - Container 'web' exited (db has been restarted!)",
+    "message": ""
+   },
+   {
+    "template": "{{ 7 // 2 }} {{ 7 / 2 }} {{ 7 % 4 }} {{ 2 ** 3 }} {{ 1.0 }} {{ -1 }}",
+    "error": false,
+    "title": "3 3.5 3 8 1.0 -1",
+    "message": "3 3.5 3 8 1.0 -1"
+   }
+  ]
+ }
+]

@@ -1,0 +1,5926 @@
+[
+ {
+  "name": "reference",
+  "yaml": "# =============================================================================\n#   LoggiFly v2 — Complete Configuration Reference\n# =============================================================================\n#\n# Every possible configuration option is shown here with explaining comments.\n# This file is for documentation purposes. Pick what you need.\n#\n# =============================================================================\n\n\n# Optional. Defaults to 2 if omitted. Must be the integer 2 if present.\nversion: 2\n\n\n# =============================================================================\n# GLOBAL — Global defaults and keywords\n# =============================================================================\n#\n# global.defaults: holds all inheritable settings. The global baseline that\n# cascades down through sources, rules, and individual keywords.\n# global.keywords: keywords applied to ALL matched targets (both containers and swarm).\n#\n# Any setting defined here can be overridden at a more specific level.\n# See the docs for how settings are combined across levels.\n#\n# =============================================================================\n\nglobal:\n\n  # --- Global keywords --------------------------------------------------\n  # Applied to EVERY matched target across ALL sources (containers + swarm).\n  # Combined with source-level and rule-level keywords.\n  keywords:\n    - keyword: \"critical\"\n    - keyword: \"out of memory\"\n\n  defaults:\n\n    # --- Behavioral defaults ----------------------------------------------\n\n    # Minimum seconds between repeated triggers for the same keyword on the\n    # same target. 0 = no cooldown (default).\n    trigger_cooldown: 0\n\n    # Minimum seconds between repeated container actions on the same target.\n    # Default: 60. Minimum enforced: 10.\n    container_action_cooldown: 60\n\n    # Attach recent log lines as a file to the notification.\n    attach_logfile: false\n    attachment_lines: 20                # number of lines to include\n\n    # Hide the full regex pattern in the notification title.\n    # Useful for long/complex patterns.\n    hide_full_regex: false\n\n    # Regex patterns are case-sensitive by default.\n    regex_case_sensitive: true\n\n    # Suppress notifications from triggers (eg. keyword matches) entirely.\n    # Useful for action-only workflows where you don't need the notification.\n    disable_trigger_notifications: false\n\n    # When a single log line matches multiple keywords, send one notification\n    # per keyword match (false, default) or merge into one notification (true).\n    merge_matches: false\n\n    # Buffer before triggering (optional)\n    buffer:\n      # Required. When a keyword is found, wait and collect subsequent log lines for this\n      # many seconds before sending the notification.\n      seconds: 0\n\n      # Optional, default is \"matching\"\n      # \"matching\" = only include log lines that match a keyword in the buffer.\n      # \"all\" = include all log lines in the buffer, even if they don't match.\n      mode: matching\n\n      # Optional. Maximum number of log lines to include in the buffer.\n      max_lines: 10\n\n\n\n    # Keywords/patterns that are always ignored at every level.\n    # Accepts plain strings, { keyword: ... }, and { regex: ... }.\n    # Combined with ignore_keywords from all other levels.\n    ignore_keywords:\n      - debug\n      - keyword: trace\n      - regex: ^\\[HEALTH\\]\n\n\n    # --- Templates --------------------------------------------------------\n    # Jinja2 syntax: {{ variable }}. Variable names listed in the docs:\n    # https://clemcer.github.io/loggifly/guide/customize-notifications/\n\n    title_template: \"{{ container_name }}: {{ keywords }}\"\n    message_template: |\n      Container: {{ container_name }}\n      Keywords:  {{ keywords }}\n      Time:      {{ datetime }}\n      Log:       {{ log_entry }}\n\n    # --- OliveTin integration ---------------------------------------------\n    olivetin_url: \"http://olivetin:1337\"\n    olivetin_username: \"admin\"\n    olivetin_password: \"secret\"\n\n    # --- Notification channel settings ------------------------------------\n    # Rarely set here since the notifications section already handles the global settings\n    # However, you can set these per rule or trigger as well to override the global settings\n    # ntfy_url:\n    # ntfy_topic:\n    # ntfy_priority:\n    # ntfy_tags:\n    # ntfy_token:\n    # ntfy_username:\n    # ntfy_password:\n    # ntfy_icon:\n    # ntfy_click:\n    # ntfy_markdown:\n    # ntfy_actions:\n    # ntfy_headers:\n    # apprise_url:\n    # webhook_url:\n    # webhook_headers:\n\n\n# =============================================================================\n# SETTINGS — Application settings (non-inheritable)\n# =============================================================================\n#\n# These settings are global only and cannot be overridden per rule or keyword.\n# =============================================================================\n\nsettings:\n  log_level: INFO                     # DEBUG | INFO | WARNING | ERROR\n  multi_line_entries: true            # group multi-line log entries before matching\n  max_message_length: 20000           # Global notification body limit in characters, including shortening marker; 0 disables\n  reload_config: true                 # auto-reload config.yaml on file changes\n  compact_summary_message: false      # format summary of monitored targets as comma-separated list instead of multi-line\n  \n  # System notifications (start, shutdown, config reload, monitor events).\n  # Set to false to suppress all of them, true to enable all (default),\n  # or use the sub-object form for per-event control.\n  system_notifications: true\n\n  # Per-event control (alternative to the boolean above):\n  # system_notifications:\n  #   start: true\n  #   shutdown: true\n  #   config_reload: true\n  #   monitor_event: true\n\n\n# =============================================================================\n# NOTIFICATIONS — Global notification credentials\n# =============================================================================\n#\n# Configure at least one notification service here.\n# These are the \"base\" credentials. Override per rule or keyword via the\n# ntfy_* / apprise_url / webhook_* fields in defaults: or at the rule level.\n# =============================================================================\n\nnotifications:\n  ntfy:\n    url: \"http://your-ntfy-server\"    # required\n    topic: \"loggifly\"                 # required\n    token: \"ntfy-token\"               # authentication: token\n    username: \"john\"                  # authentication: username + password\n    password: \"secret\"\n    priority: 3\n    tags: \"kite,mag\"\n    icon: \"https://example.com/icon.png\"\n    click: \"https://example.com\"\n    markdown: false\n    actions:\n      - action: \"view\"\n        label: \"View Logs\"\n        url: \"https://logs.example.com\"\n        clear: true\n      - action: \"http\"\n        label: \"Acknowledge\"\n        url: \"https://api.example.com/ack\"\n        method: \"POST\"\n        headers:\n          Authorization: \"Bearer token\"\n        body: '{\"acknowledged\": true}'\n        clear: false\n      - action: \"broadcast\"             # Android only\n        label: \"Broadcast\"\n        intent: \"io.heckel.ntfy.USER_ACTION\"\n        extras:\n          key: \"value\"\n        clear: false\n    headers:\n      At: \"tomorrow, 10am\"\n\n  apprise:\n    url: \"discord://webhook-id/token\" # any Apprise-compatible URL\n\n  webhook:\n    url: \"https://webhook.example.com/endpoint\"\n    headers:\n      Authorization: \"Bearer secret\"\n      Content-Type: \"application/json\"\n\n\n# =============================================================================\n# CONTAINERS — Source config for Docker containers\n# =============================================================================\n#\n# containers: is a source configuration object\n# Per-container config lives inside containers.rules as a list of rule objects.\n# A container is monitored if it matches at least one rule.\n# =============================================================================\n\ncontainers:\n\n  # --- Source-level scope -----------------------------------------------\n  # Restrict the entire containers: block to specific Docker hosts.\n  # Glob patterns supported. Omit to apply to all hosts.\n  scope:\n    hosts: [\"prod-host-*\", \"staging-host\"]\n\n  # --- Never monitor ----------------------------------------------------\n  # Absolute exclusion list. Glob patterns supported.\n  never_monitor:\n    container_names: [\"loggifly\", \"socket-proxy\", \"*-temp\"]\n\n  # --- Source-level defaults --------------------------------------------\n  # Override global.defaults: for all container targets.\n  defaults:\n    trigger_cooldown: 10\n    attach_logfile: true\n    # ...\n\n  # --- Source-level keywords & events -----------------------------------\n  # Applied to EVERY matched container (combined with global and rule-level keywords).\n  keywords:\n    - keyword: \"critical\"\n    - keyword: \"out of memory\"\n  container_events:\n    - event: oom\n\n  # --- Rules ------------------------------------------------------------\n  # Each rule selects which containers to monitor and carries configuration\n  # (keywords, events, settings) that applies to all matched containers.\n  #\n  # A container is monitored if it matches at least one rule.\n  # If multiple rules match, their config is merged:\n  #   - See: https://clemcer.github.io/loggifly/guide/config/containers-and-rules#multi-rule-merging\n  # ==========================================================================\n\n  rules:\n\n    # -----------------------------------------------------------------------\n    # Shorthand syntax, equivalent to match.include.container_names: [\"nginx\"] (also supports glob)\n    # -----------------------------------------------------------------------\n    - container_name: nginx\n      keywords:\n        - error\n        - regex: \"upstream.*failed\"\n\n    # -----------------------------------------------------------------------\n    # Full match syntax with include and exclude\n    # Glob patterns supported in container_names.\n    # -----------------------------------------------------------------------\n    - id: web-services             # optional; auto-generated as rule-1, rule-2, ... if omitted\n      enabled: true                # set false to disable without removing the rule\n      match:\n        include:\n          container_names: [\"web-*\", \"*-api\", \"app\"]\n        exclude:\n          container_names: [\"*-test\", \"*-staging\"]\n      keywords:\n        - keyword: error\n          ntfy_priority: 4\n        - regex: \"panic.*goroutine\"\n          ntfy_priority: 5\n          attach_logfile: true\n      container_events:\n        - event: crash\n          container_action: restart\n          title_template: \"{{ container_name }} crashed (exit {{ exit_code }})\"\n\n    # -----------------------------------------------------------------------\n    # Rule scoped to specific hosts\n    # -----------------------------------------------------------------------\n    - id: db-on-dbhost\n      scope:\n        hosts: [\"db-host*\"]         # glob patterns also supported\n      match:\n        include:\n          container_names: [\"*postgres*\", \"*mysql*\"]\n      keywords:\n        - keyword: \"deadlock\"\n          trigger_cooldown: 0\n          ntfy_priority: 5\n\n    # -----------------------------------------------------------------------\n    # Wildcard glob rule, monitor all containers with this keyword\n    # -----------------------------------------------------------------------\n    - match:\n        include:\n          container_names: [\"*\"]\n        exclude:\n          container_names: [\"loggifly\", \"socket-proxy\"]\n      keywords:\n        - keyword: \"fatal\"\n\n    # -----------------------------------------------------------------------\n    # Per-keyword settings, every defaults field can be set per keyword\n    # -----------------------------------------------------------------------\n    - container_name: my-app\n      ntfy_topic: \"my-app-alerts\" # overrides ntfy_topic for this rule's targets\n      trigger_cooldown: 30\n      keywords:\n\n        # Simple keyword\n        - error\n\n        # keyword: form (same as plain string)\n        - keyword: critical\n\n        # Regex pattern\n        - regex: \"process (?P<pid>\\\\d+) failed\"\n          title_template: \"Process {{ pid }} failed in {{ container_name }}\"\n          message_template: \"PID: {{ pid }}\\nTime: {{ datetime }}\\nLog: {{ log_entry }}\"\n\n        # all_of group: triggers only when ALL members match in the same log entry\n        # Members can be plain strings, { keyword: ... }, or { regex: ... }\n        - all_of:\n            - authentication\n            - keyword: failed\n            - regex: \"user.*not found\"\n          ntfy_priority: 5\n          title_template: \"Auth failure in {{ container_name }}\"\n\n        # trigger_on: delay trigger until keyword matches N times within a time window\n        - keyword: \"connection timeout\"\n          trigger_on:\n            count: 5               # must be >= 2\n            timeframe: 60          # seconds, must be >= 1\n          title_template: \"{{ trigger_on_count }} timeouts in {{ trigger_on_timeframe }}s\"\n\n        - keyword: \"database error\"\n          buffer:\n            seconds: 15\n            mode: matching\n            max_lines: 10\n\n        # ignore_keywords per keyword: suppress this trigger if these patterns also match\n        - keyword: error\n          ignore_keywords:\n            - keyword: \"expected error\"\n            - regex: \"known issue \\\\d+\"\n\n        # merge_matches: merge this keyword's match with others (that have merge_matches enabled) from the same log line\n        - keyword: warning\n          merge_matches: true\n\n        # Container action: restart/stop/start the matched container on trigger\n        - regex: \"process.*(failed|did not finish)\"\n          container_action: restart\n          container_action_cooldown: 120\n\n        # Container action on another container (same Docker host only)\n        - keyword: \"db unreachable\"\n          container_action: restart@postgres\n\n        # Disable notification, only trigger action\n        - keyword: \"service_down\"\n          disable_trigger_notifications: true\n          container_action: restart\n\n        # OliveTin: trigger a single action\n        - keyword: \"backup_failed\"\n          olivetin_action_id: \"run-backup\"\n\n        # OliveTin: trigger multiple actions with arguments\n        - keyword: \"backup_completed\"\n          olivetin_actions:\n            - id: \"notify-admin\"\n              arguments:\n                - name: \"severity\"\n                  value: \"info\"\n            - id: \"update-dashboard\"\n              arguments:\n                - name: \"status\"\n                  value: \"ok\"\n\n      container_events:\n\n        # Monitor container lifecycle events\n        # Supported: start | stop | die | crash | destroy | healthy |\n        #            unhealthy | starting | oom | kill | create | restart\n        - event: crash\n          container_action: restart\n          container_action_cooldown: 60\n          ntfy_priority: 5\n          title_template: \"{{ container_name }} crashed (exit {{ exit_code }})\"\n          message_template: \"{{ action_result_message }}\"\n\n        - event: oom\n          attach_logfile: true\n          ntfy_priority: 5\n          ntfy_tags: \"skull,warning\"\n\n        - event: unhealthy\n          ntfy_priority: 4\n          title_template: \"{{ container_name }} is unhealthy\"\n\n\n# =============================================================================\n# SWARM — Source config for Docker Swarm services\n# =============================================================================\n#\n# Same structure as containers: with two differences:\n#   1. Rules use service_name / stack_name shorthands (or service_names /\n#      stack_names in match.include / match.exclude)\n#   2. container_action MUST include a container target: restart@container-name\n#      Bare actions (restart without @target) are not allowed since actions on swarm services are not supported:\n# =============================================================================\n\nswarm:\n\n  never_monitor:\n    service_names: [\"*-debug\", \"*-canary\"]\n    stack_names: [\"dev-*\"]\n\n  defaults:\n    trigger_cooldown: 30\n    title_template: \"[{{ stack_name }}] {{ service_name }}: {{ keywords }}\"\n\n  keywords:\n    - keyword: \"critical\"\n\n  rules:\n\n    # Shorthand: matches by service name\n    - service_name: my-service\n      keywords:\n        - keyword: timeout\n          trigger_on:\n            count: 3\n            timeframe: 30\n\n    # Shorthand: matches all services belonging to a stack\n    - stack_name: my-stack\n      keywords:\n        - keyword: error\n\n    # Full match syntax for swarm\n    - match:\n        include:\n          service_names: [\"web-*\"]\n          stack_names: [\"prod-*\"]\n        exclude:\n          service_names: [\"*-staging\"]\n      keywords:\n        - keyword: \"fatal\"\n          # Under swarm:, container_action MUST specify a target container\n          container_action: restart@sidecar-container\n",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "nginx",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 10,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "regex": "upstream.*failed"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 10,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "title_template": "{{ container_name }} crashed (exit {{ exit_code }})",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "ntfy_priority": 4,
+       "keyword": "error"
+      },
+      {
+       "ntfy_priority": 5,
+       "attach_logfile": true,
+       "regex": "panic.*goroutine"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-test",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 10,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "app",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 10,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "title_template": "{{ container_name }} crashed (exit {{ exit_code }})",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "ntfy_priority": 4,
+       "keyword": "error"
+      },
+      {
+       "ntfy_priority": 5,
+       "attach_logfile": true,
+       "regex": "panic.*goroutine"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "my-app",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ntfy_topic": "my-app-alerts",
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "ntfy_priority": 5,
+       "title_template": "{{ container_name }} crashed (exit {{ exit_code }})",
+       "message_template": "{{ action_result_message }}",
+       "container_action_cooldown": 60,
+       "event": "crash"
+      },
+      {
+       "ntfy_tags": "skull,warning",
+       "ntfy_priority": 5,
+       "attach_logfile": true,
+       "event": "oom"
+      },
+      {
+       "ntfy_priority": 4,
+       "title_template": "{{ container_name }} is unhealthy",
+       "event": "unhealthy"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "title_template": "Process {{ pid }} failed in {{ container_name }}",
+       "message_template": "PID: {{ pid }}\nTime: {{ datetime }}\nLog: {{ log_entry }}",
+       "regex": "process (?P<pid>\\d+) failed"
+      },
+      {
+       "ntfy_priority": 5,
+       "title_template": "Auth failure in {{ container_name }}",
+       "all_of": [
+        {
+         "keyword": "authentication"
+        },
+        {
+         "keyword": "failed"
+        },
+        {
+         "regex": "user.*not found"
+        }
+       ]
+      },
+      {
+       "trigger_on": {
+        "count": 5,
+        "timeframe": 60
+       },
+       "title_template": "{{ trigger_on_count }} timeouts in {{ trigger_on_timeframe }}s",
+       "keyword": "connection timeout"
+      },
+      {
+       "buffer": {
+        "seconds": 15,
+        "mode": "matching",
+        "max_lines": 10
+       },
+       "keyword": "database error"
+      },
+      {
+       "ignore_keywords": [
+        {
+         "keyword": "expected error"
+        },
+        {
+         "regex": "known issue \\d+"
+        }
+       ],
+       "keyword": "error"
+      },
+      {
+       "merge_matches": true,
+       "keyword": "warning"
+      },
+      {
+       "container_action": "restart",
+       "container_action_cooldown": 120,
+       "regex": "process.*(failed|did not finish)"
+      },
+      {
+       "container_action": "restart@postgres",
+       "keyword": "db unreachable"
+      },
+      {
+       "container_action": "restart",
+       "disable_trigger_notifications": true,
+       "keyword": "service_down"
+      },
+      {
+       "olivetin_actions": [
+        {
+         "id": "run-backup"
+        }
+       ],
+       "keyword": "backup_failed"
+      },
+      {
+       "olivetin_actions": [
+        {
+         "id": "notify-admin",
+         "arguments": [
+          {
+           "name": "severity",
+           "value": "info"
+          }
+         ]
+        },
+        {
+         "id": "update-dashboard",
+         "arguments": [
+          {
+           "name": "status",
+           "value": "ok"
+          }
+         ]
+        }
+       ],
+       "keyword": "backup_completed"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "postgres",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 10,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "loggifly",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "a-temp",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "{{ container_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": true,
+     "trigger_cooldown": 10,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      },
+      {
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "s.1",
+     "labels": {},
+     "service": "my-service",
+     "stack": "x",
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "[{{ stack_name }}] {{ service_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": false,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 30
+       },
+       "keyword": "timeout"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "s.2",
+     "labels": {},
+     "service": "web-9",
+     "stack": "prod-1",
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "[{{ stack_name }}] {{ service_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": false,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "container_action": "restart@sidecar-container",
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "s.3",
+     "labels": {},
+     "service": "q",
+     "stack": "my-stack",
+     "service_labels": {}
+    },
+    "host": "prod-host-1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "[{{ stack_name }}] {{ service_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": false,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "nginx",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-test",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "app",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "my-app",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "postgres",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "loggifly",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "a-temp",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "s.1",
+     "labels": {},
+     "service": "my-service",
+     "stack": "x",
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "[{{ stack_name }}] {{ service_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": false,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 30
+       },
+       "keyword": "timeout"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "s.2",
+     "labels": {},
+     "service": "web-9",
+     "stack": "prod-1",
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "[{{ stack_name }}] {{ service_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": false,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "container_action": "restart@sidecar-container",
+       "keyword": "fatal"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "s.3",
+     "labels": {},
+     "service": "q",
+     "stack": "my-stack",
+     "service_labels": {}
+    },
+    "host": "db-host1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "regex": "^\\[HEALTH\\]"
+      }
+     ],
+     "title_template": "[{{ stack_name }}] {{ service_name }}: {{ keywords }}",
+     "message_template": "Container: {{ container_name }}\nKeywords:  {{ keywords }}\nTime:      {{ datetime }}\nLog:       {{ log_entry }}\n",
+     "olivetin_url": "http://olivetin:1337",
+     "olivetin_username": "admin",
+     "olivetin_password": "secret",
+     "attach_logfile": false,
+     "trigger_cooldown": 30,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 0,
+      "mode": "matching",
+      "max_lines": 10
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "keyword": "out of memory"
+      }
+     ]
+    }
+   }
+  ],
+  "notifications": {
+   "ntfy": {
+    "url": "http://your-ntfy-server",
+    "topic": "loggifly",
+    "token": "ntfy-token",
+    "username": "john",
+    "password": "secret",
+    "priority": 3,
+    "tags": "kite,mag",
+    "icon": "https://example.com/icon.png",
+    "click": "https://example.com",
+    "markdown": false,
+    "actions": [
+     {
+      "action": "view",
+      "label": "View Logs",
+      "url": "https://logs.example.com",
+      "clear": true
+     },
+     {
+      "action": "http",
+      "label": "Acknowledge",
+      "url": "https://api.example.com/ack",
+      "clear": false,
+      "method": "POST",
+      "headers": {
+       "Authorization": "Bearer token"
+      },
+      "body": "{\"acknowledged\": true}"
+     },
+     {
+      "action": "broadcast",
+      "label": "Broadcast",
+      "clear": false,
+      "intent": "io.heckel.ntfy.USER_ACTION",
+      "extras": {
+       "key": "value"
+      }
+     }
+    ],
+    "headers": {
+     "At": "tomorrow, 10am"
+    }
+   },
+   "apprise": {
+    "url": "discord://webhook-id/token"
+   },
+   "webhook": {
+    "url": "https://webhook.example.com/endpoint",
+    "headers": {
+     "Authorization": "Bearer secret",
+     "Content-Type": "application/json"
+    }
+   }
+  },
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": true
+  }
+ },
+ {
+  "name": "example",
+  "yaml": "# ===========================================\n#           CONFIG EXAMPLE\n# ===========================================\n#\n# Real-world use cases for LoggiFly v2.\n#\n# Feel free to contribute your use cases:\n# https://github.com/clemcer/loggifly/blob/main/docs/configs/config_example.yaml\n\nglobal:\n  defaults:\n    trigger_cooldown: 0\n    container_action_cooldown: 60\n    hide_full_regex: true\n\n  # keywords applied to every matched target\n  keywords:\n    - keyword: panic\n      attach_logfile: true\n    - fatal\n\n\ncontainers:\n\n   rules:\n    - container_name: audiobookshelf\n      ntfy_topic: abs\n      ntfy_tags: \"books,headphones\"\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/audiobookshelf.png\"\n      trigger_cooldown: 5\n      title_template: \"{{ container_name }}\"\n      keywords:\n        # user requested download\n        - regex: '(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}.\\d{3}).*User \"(?P<user>[a-zA-Z0-9._+-]+)\" requested download for item \"(?P<item>[A-Za-z\\s]+)\"'\n          message_template: |\n            🔎 The user {{ user }} requested download for '{{ item }}'!\n            🕐 {{ timestamp }}\n\n        # user was online\n        - regex: '(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}.\\d{3}).*Socket.*disconnected from client \"(?P<user>[a-zA-Z0-9._+-]+)\"'\n          message_template: |\n            🔎 The user '{{ user }}' was seen!\n            🕐 {{ timestamp }}\n\n        # failed login attempt\n        - regex: '(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}.\\d{3}).*Failed login attempt for username \"(?P<user>[a-zA-Z0-9._+-]+)\" from ip (?P<ip_address>\\d{1,3}(?:\\.\\d{1,3}){3})\\s+\\((?P<error>[A-Za-z\\s]+)\\)'\n          message_template: |\n            🚨 Failed login!\n            🙎‍♂️ Username: '{{ user }}'\n            🔎 IP Address: {{ ip_address }}\n            🕐 {{ timestamp }}\n\n        - podcast\n        - regex: User.*logged in\n        - failed login\n        - Error in openid callback\n\n    - container_name: vaultwarden\n      ntfy_tags: \"closed_lock_with_key\"\n      ntfy_priority: 5\n      ntfy_topic: security\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/vaultwarden.png\"\n      trigger_cooldown: 0\n      keywords:\n        - regex: '(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}).*Username or password is incorrect. Try again. IP: (?P<ip_address>\\d{1,3}(?:\\.\\d{1,3}){3}). Username: (?P<email>[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})'\n          message_template: |\n            🚨 Failed login!\n            📧 Email: '{{ email }}'\n            🔎 IP Address: {{ ip_address }}\n            🕐 {{ timestamp }}\n          title_template: \"Failed Vaultwarden login\"\n          ntfy_tags: \"rotating_light\"\n\n    - container_name: paperless-webserver\n      ntfy_priority: 5\n      ntfy_topic: security\n      trigger_cooldown: 0\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/paperless-ngx.png\"\n      keywords:\n        - regex: '.*(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d+).*Login failed for user `(?P<username>.*)` from IP `(?P<ip>.*)`'\n          message_template: |\n            🚨 Failed login!\n            📧 Username: '{{ username }}'\n            🔎 IP Address: {{ ip }}\n            🕐 {{ timestamp }}\n          title_template: \"Failed Paperless-ngx login\"\n          ntfy_tags: \"closed_lock_with_key,rotating_light\"\n\n    - container_name: homeassistant\n      ntfy_priority: 5\n      ntfy_topic: security\n      trigger_cooldown: 0\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/home-assistant.png\"\n      keywords:\n        - regex: '(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}).*Login attempt or request with invalid authentication from (?P<ip>.*)\\. Requested URL.*'\n          message_template: |\n            🚨 Failed login!\n            🔎 IP Address: {{ ip }}\n            🕐 {{ timestamp }}\n          title_template: \"Failed Home Assistant login\"\n          ntfy_tags: \"closed_lock_with_key,rotating_light\"\n\n    - container_name: immich_server\n      ntfy_tags: \"camera_flash\"\n      ntfy_priority: 5\n      ntfy_topic: security\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/immich.png\"\n      trigger_cooldown: 0\n      keywords:\n        - regex: '.*(?P<timestamp>\\d{2}\\/\\d{2}\\/\\d{4}, \\d+:\\d{2}:\\d{2} (?:AM|PM)).*Failed login attempt for user (?P<username>.*) from ip address (?P<ip>.*)'\n          message_template: |\n            🚨 Failed login!\n            📧 Username: '{{ username }}'\n            🔎 IP Address: {{ ip }}\n            🕐 {{ timestamp }}\n          title_template: \"Failed Immich login\"\n          ntfy_tags: \"camera_flash,rotating_light\"\n\n    - container_name: immich_machine_learning\n      ntfy_tags: \"camera_flash,robot\"\n      ntfy_topic: server\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/immich.png\"\n      ntfy_markdown: true\n      container_events:\n        - event: oom\n          attach_logfile: true\n          ntfy_tags: \"robot,rotating_light\"\n        - event: crash\n          ntfy_tags: \"robot,rotating_light\"\n          container_action: restart\n          container_action_cooldown: 10\n          title_template: \"Immich Machine Learning crashed (exit code: {{ exit_code }})\"\n          # link inside message_template is formatted as markdown because of ntfy_markdown: true\n          message_template: |\n            🔁 {{ action_result_message }}\n            🔎 [Link to Dozzle](http://192.168.178.222:8080/container/{{ container_id }})\n\n    - container_name: grafana\n      ntfy_tags: \"closed_lock_with_key\"\n      ntfy_priority: 5\n      ntfy_topic: security\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/grafana.png\"\n      trigger_cooldown: 0\n      keywords:\n        - regex: '.*logger=authn\\.service.*\\[identity.not-found\\]\\s+(?P<msg>.*)'\n          message_template: \"🚨 {{ msg }}\"\n          title_template: \"Failed Grafana login\"\n        - regex: '.*logger=authn\\.service.*\\[password-auth.failed\\]\\s+(?P<msg>.*)'\n          message_template: \"🚨 {{ msg }}\"\n          title_template: \"Failed Grafana login\"\n\n    - container_name: ebook2audiobook\n      attachment_lines: 300\n      keywords:\n        - 100%\n        - sentence\n        - converting\n        - keyword: total audio parts saved to\n          attach_logfile: true\n\n    # Authelia has JSON logs. JSON keys are available as template fields\n    - container_name: authelia\n      ntfy_topic: security\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/authelia.png\"\n      keywords:\n        - regex: \\bsuccessful.*authentication\n          title_template: \"Successful Authelia login\"\n          message_template: |\n            🔎 IP: {{ remote_ip }}\n            🕐 {{ time }}\n            {{ msg }}\n        - keyword: user not found\n          title_template: \"Failed Authelia login\"\n          message_template: |\n            🚨 Somebody tried to log in with a username that does not exist\n            🕐 {{ time }}\n            {{ msg }}\n\n    - container_name: adguard\n      attach_logfile: true\n      attachment_lines: 100\n      ntfy_topic: adguard\n      ntfy_icon: \"https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/adguard-home-light.png\"\n      keywords:\n        - failed\n        - error\n\n    # fluentbit streaming kernel messages (JSON format)\n    # Assumes fluentbit configured with:\n    #   -i kmsg -t kernel -o stdout -p match=* -p format=json_lines\n    - container_name: fluentbit-kernel\n      ntfy_tags: \"warning\"\n      ntfy_priority: 3\n      ntfy_topic: server\n      trigger_cooldown: 0\n      keywords:\n        - all_of:\n            - '\"priority\":4'\n          message_template: \"{{ msg }}\"\n          title_template: \"Kernel warning\"\n          ntfy_priority: 3\n          ntfy_tags: \"warning\"\n\n        - all_of:\n            - '\"priority\":3'\n          message_template: \"{{ msg }}\"\n          title_template: \"Kernel error\"\n          ntfy_priority: 4\n          ntfy_tags: \"exclamation\"\n\n        - all_of:\n            - '\"priority\":2'\n          message_template: \"{{ msg }}\"\n          title_template: \"Kernel critical error\"\n          ntfy_priority: 5\n          ntfy_tags: \"skull\"\n\n        - all_of:\n            - '\"priority\":1'\n          message_template: \"{{ msg }}\"\n          title_template: \"Kernel alert\"\n          ntfy_priority: 5\n          ntfy_tags: \"skull\"\n\n\nnotifications:\n  ntfy:\n    url: \"http://your-ntfy-server\"\n    topic: loggifly\n    token: ntfy-token\n    username: john\n    password: password\n    priority: 3\n    tags: \"kite,mag\"\n  apprise:\n    url: \"discord://webhook-url\"\n  webhook:\n    url: \"https://custom.endpoint.com/post\"\n    headers:\n      Authorization: \"Bearer token\"\n      X-Custom-Header: \"Test123\"\n\nsettings:\n  system_notifications:\n    config_reload: true\n    monitor_event: false\n    start: false\n    shutdown: false\n  multi_line_entries: true\n\n",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "audiobookshelf",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_tags": "books,headphones",
+     "ntfy_topic": "abs",
+     "ntfy_icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/audiobookshelf.png",
+     "title_template": "{{ container_name }}",
+     "attach_logfile": false,
+     "trigger_cooldown": 5,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": true,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "message_template": "🔎 The user {{ user }} requested download for '{{ item }}'!\n🕐 {{ timestamp }}\n",
+       "regex": "(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}.\\d{3}).*User \"(?P<user>[a-zA-Z0-9._+-]+)\" requested download for item \"(?P<item>[A-Za-z\\s]+)\""
+      },
+      {
+       "message_template": "🔎 The user '{{ user }}' was seen!\n🕐 {{ timestamp }}\n",
+       "regex": "(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}.\\d{3}).*Socket.*disconnected from client \"(?P<user>[a-zA-Z0-9._+-]+)\""
+      },
+      {
+       "message_template": "🚨 Failed login!\n🙎‍♂️ Username: '{{ user }}'\n🔎 IP Address: {{ ip_address }}\n🕐 {{ timestamp }}\n",
+       "regex": "(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}.\\d{3}).*Failed login attempt for username \"(?P<user>[a-zA-Z0-9._+-]+)\" from ip (?P<ip_address>\\d{1,3}(?:\\.\\d{1,3}){3})\\s+\\((?P<error>[A-Za-z\\s]+)\\)"
+      },
+      {
+       "keyword": "podcast"
+      },
+      {
+       "regex": "User.*logged in"
+      },
+      {
+       "keyword": "failed login"
+      },
+      {
+       "keyword": "Error in openid callback"
+      },
+      {
+       "attach_logfile": true,
+       "keyword": "panic"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "vaultwarden",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_tags": "closed_lock_with_key",
+     "ntfy_topic": "security",
+     "ntfy_priority": 5,
+     "ntfy_icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/vaultwarden.png",
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": true,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "ntfy_tags": "rotating_light",
+       "title_template": "Failed Vaultwarden login",
+       "message_template": "🚨 Failed login!\n📧 Email: '{{ email }}'\n🔎 IP Address: {{ ip_address }}\n🕐 {{ timestamp }}\n",
+       "regex": "(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}).*Username or password is incorrect. Try again. IP: (?P<ip_address>\\d{1,3}(?:\\.\\d{1,3}){3}). Username: (?P<email>[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})"
+      },
+      {
+       "attach_logfile": true,
+       "keyword": "panic"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "immich_machine_learning",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_tags": "camera_flash,robot",
+     "ntfy_topic": "server",
+     "ntfy_icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/immich.png",
+     "ntfy_markdown": true,
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": true,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [
+      {
+       "ntfy_tags": "robot,rotating_light",
+       "attach_logfile": true,
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "ntfy_tags": "robot,rotating_light",
+       "title_template": "Immich Machine Learning crashed (exit code: {{ exit_code }})",
+       "message_template": "🔁 {{ action_result_message }}\n🔎 [Link to Dozzle](http://192.168.178.222:8080/container/{{ container_id }})\n",
+       "container_action_cooldown": 10,
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "attach_logfile": true,
+       "keyword": "panic"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "authelia",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "security",
+     "ntfy_icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/authelia.png",
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": true,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "title_template": "Successful Authelia login",
+       "message_template": "🔎 IP: {{ remote_ip }}\n🕐 {{ time }}\n{{ msg }}\n",
+       "regex": "\\bsuccessful.*authentication"
+      },
+      {
+       "title_template": "Failed Authelia login",
+       "message_template": "🚨 Somebody tried to log in with a username that does not exist\n🕐 {{ time }}\n{{ msg }}\n",
+       "keyword": "user not found"
+      },
+      {
+       "attach_logfile": true,
+       "keyword": "panic"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "fluentbit-kernel",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_tags": "warning",
+     "ntfy_topic": "server",
+     "ntfy_priority": 3,
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": true,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "ntfy_tags": "warning",
+       "ntfy_priority": 3,
+       "title_template": "Kernel warning",
+       "message_template": "{{ msg }}",
+       "all_of": [
+        {
+         "keyword": "\"priority\":4"
+        }
+       ]
+      },
+      {
+       "ntfy_tags": "exclamation",
+       "ntfy_priority": 4,
+       "title_template": "Kernel error",
+       "message_template": "{{ msg }}",
+       "all_of": [
+        {
+         "keyword": "\"priority\":3"
+        }
+       ]
+      },
+      {
+       "ntfy_tags": "skull",
+       "ntfy_priority": 5,
+       "title_template": "Kernel critical error",
+       "message_template": "{{ msg }}",
+       "all_of": [
+        {
+         "keyword": "\"priority\":2"
+        }
+       ]
+      },
+      {
+       "ntfy_tags": "skull",
+       "ntfy_priority": 5,
+       "title_template": "Kernel alert",
+       "message_template": "{{ msg }}",
+       "all_of": [
+        {
+         "keyword": "\"priority\":1"
+        }
+       ]
+      },
+      {
+       "attach_logfile": true,
+       "keyword": "panic"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "ebook2audiobook",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 300,
+     "hide_full_regex": true,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "100%"
+      },
+      {
+       "keyword": "sentence"
+      },
+      {
+       "keyword": "converting"
+      },
+      {
+       "attach_logfile": true,
+       "keyword": "total audio parts saved to"
+      },
+      {
+       "attach_logfile": true,
+       "keyword": "panic"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "none",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   }
+  ],
+  "notifications": {
+   "ntfy": {
+    "url": "http://your-ntfy-server",
+    "topic": "loggifly",
+    "token": "ntfy-token",
+    "username": "john",
+    "password": "password",
+    "priority": 3,
+    "tags": "kite,mag"
+   },
+   "apprise": {
+    "url": "discord://webhook-url"
+   },
+   "webhook": {
+    "url": "https://custom.endpoint.com/post",
+    "headers": {
+     "Authorization": "Bearer token",
+     "X-Custom-Header": "Test123"
+    }
+   }
+  },
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": false,
+    "shutdown": false,
+    "config_reload": true,
+    "monitor_event": false
+   }
+  }
+ },
+ {
+  "name": "merge",
+  "yaml": "\nglobal:\n  keywords: [critical, {keyword: glob, ntfy_topic: g}]\n  defaults:\n    ignore_keywords: [debug, {regex: \"^x\"}]\n    trigger_cooldown: 7\n    ntfy_headers: {A: \"1\", B: \"2\"}\n    buffer: {seconds: 5, mode: all, max_lines: 9}\n    webhook_headers: {W: x}\ncontainers:\n  never_monitor: {container_names: [secret*]}\n  keywords: [src]\n  container_events: [oom, {event: crash, container_action: restart}]\n  defaults:\n    trigger_cooldown: 3\n    ignore_keywords: [trace]\n    ntfy_headers: {B: \"3\"}\n    ntfy_actions: [{action: view, label: a, url: http://a}]\n  rules:\n    - container_name: web-*\n      ntfy_topic: one\n      keywords: [dup, {regex: \"a(?P<n>b)\", hide_full_regex: yes}]\n      ntfy_actions: [{action: view, label: b, url: http://b}]\n    - id: two\n      match: {include: {container_names: [\"*-1\", \"web-[ab]\"]}, exclude: {container_names: [\"*-x\"]}}\n      ntfy_topic: two\n      buffer: {seconds: 1}\n      keywords: [dup, {all_of: [a, {regex: b}], trigger_on: {count: 3, timeframe: 10}}]\n      container_events: [die]\n    - container_name: web-1\n      enabled: false\n      ntfy_topic: never\n    - container_name: \"*\"\n      scope: {hosts: [other]}\n      ntfy_topic: other\n  groups:\n    - scope: {hosts: [h*]}\n      never_monitor: {container_names: [web-2]}\n      defaults: {trigger_cooldown: 99, attach_logfile: true, title_template: \"{{ x }}\"}\n      keywords: [grp]\n      container_events: [start]\n      rules:\n        - container_name: web-1\n          keywords: [ingrp]\n        - container_name: web-2\n        - {container_name: web-1, attachment_lines: 50}\n    - rules: [{container_name: api, olivetin_url: http://o, keywords: [{keyword: k, olivetin_action_id: 12, olivetin_actions: [{id: x, arguments: [{name: n, value: 5}]}]}]}]\nswarm:\n  never_monitor: {stack_names: [dev*], service_names: [bad]}\n  defaults: {merge_matches: true}\n  rules:\n    - {service_name: \"web*\", keywords: [{keyword: s, container_action: restart@db}]}\n    - {match: {include: {service_names: [\"*\"], stack_names: [prod]}, exclude: {service_names: [nope]}}, ntfy_priority: 5}\n",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ x }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 99,
+     "container_action_cooldown": 60,
+     "attachment_lines": 50,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "grp"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ingrp"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-2",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "one",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-a-x",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "one",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "api",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "olivetin_url": "http://o",
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "olivetin_actions": [
+        {
+         "id": "x",
+         "arguments": [
+          {
+           "name": "n",
+           "value": "5"
+          }
+         ]
+        },
+        {
+         "id": "12"
+        }
+       ],
+       "keyword": "k"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zzz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "WEB-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "x-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web.1.t",
+     "labels": {},
+     "service": "web",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 5,
+     "ntfy_headers": {
+      "A": "1",
+      "B": "2"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 7,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "container_action": "restart@db",
+       "keyword": "s"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "a.1.t",
+     "labels": {},
+     "service": "a",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 5,
+     "ntfy_headers": {
+      "A": "1",
+      "B": "2"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 7,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "nope.1.t",
+     "labels": {},
+     "service": "nope",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "w.1.t",
+     "labels": {},
+     "service": "web2",
+     "stack": "dev1",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "bad.1",
+     "labels": {},
+     "service": "bad",
+     "stack": "s",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "q.1",
+     "labels": {},
+     "service": "q",
+     "stack": "s",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-2",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-a-x",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "api",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "olivetin_url": "http://o",
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "olivetin_actions": [
+        {
+         "id": "x",
+         "arguments": [
+          {
+           "name": "n",
+           "value": "5"
+          }
+         ]
+        },
+        {
+         "id": "12"
+        }
+       ],
+       "keyword": "k"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zzz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "WEB-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "x-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_topic": "other",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web.1.t",
+     "labels": {},
+     "service": "web",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_priority": 5,
+     "ntfy_headers": {
+      "A": "1",
+      "B": "2"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 7,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "container_action": "restart@db",
+       "keyword": "s"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "a.1.t",
+     "labels": {},
+     "service": "a",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": {
+     "ntfy_priority": 5,
+     "ntfy_headers": {
+      "A": "1",
+      "B": "2"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 7,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "nope.1.t",
+     "labels": {},
+     "service": "nope",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "w.1.t",
+     "labels": {},
+     "service": "web2",
+     "stack": "dev1",
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "bad.1",
+     "labels": {},
+     "service": "bad",
+     "stack": "s",
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "q.1",
+     "labels": {},
+     "service": "q",
+     "stack": "s",
+     "service_labels": {}
+    },
+    "host": "other",
+    "target": null
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": true,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "labels",
+  "yaml": "\nglobal:\n  keywords: [critical, {keyword: glob, ntfy_topic: g}]\n  defaults:\n    ignore_keywords: [debug, {regex: \"^x\"}]\n    trigger_cooldown: 7\n    ntfy_headers: {A: \"1\", B: \"2\"}\n    buffer: {seconds: 5, mode: all, max_lines: 9}\n    webhook_headers: {W: x}\ncontainers:\n  never_monitor: {container_names: [secret*]}\n  keywords: [src]\n  container_events: [oom, {event: crash, container_action: restart}]\n  defaults:\n    trigger_cooldown: 3\n    ignore_keywords: [trace]\n    ntfy_headers: {B: \"3\"}\n    ntfy_actions: [{action: view, label: a, url: http://a}]\n  rules:\n    - container_name: web-*\n      ntfy_topic: one\n      keywords: [dup, {regex: \"a(?P<n>b)\", hide_full_regex: yes}]\n      ntfy_actions: [{action: view, label: b, url: http://b}]\n    - id: two\n      match: {include: {container_names: [\"*-1\", \"web-[ab]\"]}, exclude: {container_names: [\"*-x\"]}}\n      ntfy_topic: two\n      buffer: {seconds: 1}\n      keywords: [dup, {all_of: [a, {regex: b}], trigger_on: {count: 3, timeframe: 10}}]\n      container_events: [die]\n    - container_name: web-1\n      enabled: false\n      ntfy_topic: never\n    - container_name: \"*\"\n      scope: {hosts: [other]}\n      ntfy_topic: other\n  groups:\n    - scope: {hosts: [h*]}\n      never_monitor: {container_names: [web-2]}\n      defaults: {trigger_cooldown: 99, attach_logfile: true, title_template: \"{{ x }}\"}\n      keywords: [grp]\n      container_events: [start]\n      rules:\n        - container_name: web-1\n          keywords: [ingrp]\n        - container_name: web-2\n        - {container_name: web-1, attachment_lines: 50}\n    - rules: [{container_name: api, olivetin_url: http://o, keywords: [{keyword: k, olivetin_action_id: 12, olivetin_actions: [{id: x, arguments: [{name: n, value: 5}]}]}]}]\nswarm:\n  never_monitor: {stack_names: [dev*], service_names: [bad]}\n  defaults: {merge_matches: true}\n  rules:\n    - {service_name: \"web*\", keywords: [{keyword: s, container_action: restart@db}]}\n    - {match: {include: {service_names: [\"*\"], stack_names: [prod]}, exclude: {service_names: [nope]}}, ntfy_priority: 5}\n",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "k1, k2",
+      "loggifly.ignore_keywords": "i1,i2",
+      "loggifly.keywords.10": "ten",
+      "loggifly.keywords.2": "two",
+      "loggifly.keywords.2.title_template": "T {{ a }}",
+      "loggifly.keywords.2.buffer.seconds": "5",
+      "loggifly.keywords.2.buffer.mode": "all",
+      "loggifly.keywords.3.regex": "r.*x",
+      "loggifly.keywords.3.trigger_on.count": "5",
+      "loggifly.keywords.3.trigger_on.timeframe": "60",
+      "loggifly.keywords.3.container_action": "restart",
+      "loggifly.keywords.4.all_of": "a,b",
+      "loggifly.keywords.4.ignore_keywords": "z",
+      "loggifly.container_events": "oom,die",
+      "loggifly.container_events.0.event": "crash",
+      "loggifly.container_events.0.container_action": "stop@x",
+      "loggifly.container_events.1": "start",
+      "loggifly.ntfy_priority": "4",
+      "loggifly.attach_logfile": "True",
+      "loggifly.buffer.seconds": "3",
+      "loggifly.trigger_cooldown": "11",
+      "loggifly.unknown": "x",
+      "other": "y"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_priority": 4,
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "keyword": "i1"
+      },
+      {
+       "keyword": "i2"
+      }
+     ],
+     "title_template": "{{ x }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 11,
+     "container_action_cooldown": 60,
+     "attachment_lines": 50,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 3,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "die"
+      },
+      {
+       "container_action": "stop@x",
+       "event": "crash"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "grp"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ingrp"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "title_template": "T {{ a }}",
+       "buffer": {
+        "seconds": 5,
+        "mode": "all"
+       },
+       "keyword": "two"
+      },
+      {
+       "trigger_on": {
+        "count": 5,
+        "timeframe": 60
+       },
+       "container_action": "restart",
+       "regex": "r.*x"
+      },
+      {
+       "ignore_keywords": [
+        {
+         "keyword": "z"
+        }
+       ],
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "keyword": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ten"
+      },
+      {
+       "keyword": "k1"
+      },
+      {
+       "keyword": "k2"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "alone",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "k1, k2",
+      "loggifly.ignore_keywords": "i1,i2",
+      "loggifly.keywords.10": "ten",
+      "loggifly.keywords.2": "two",
+      "loggifly.keywords.2.title_template": "T {{ a }}",
+      "loggifly.keywords.2.buffer.seconds": "5",
+      "loggifly.keywords.2.buffer.mode": "all",
+      "loggifly.keywords.3.regex": "r.*x",
+      "loggifly.keywords.3.trigger_on.count": "5",
+      "loggifly.keywords.3.trigger_on.timeframe": "60",
+      "loggifly.keywords.3.container_action": "restart",
+      "loggifly.keywords.4.all_of": "a,b",
+      "loggifly.keywords.4.ignore_keywords": "z",
+      "loggifly.container_events": "oom,die",
+      "loggifly.container_events.0.event": "crash",
+      "loggifly.container_events.0.container_action": "stop@x",
+      "loggifly.container_events.1": "start",
+      "loggifly.ntfy_priority": "4",
+      "loggifly.attach_logfile": "True",
+      "loggifly.buffer.seconds": "3",
+      "loggifly.trigger_cooldown": "11",
+      "loggifly.unknown": "x",
+      "other": "y"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 4,
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      },
+      {
+       "keyword": "i1"
+      },
+      {
+       "keyword": "i2"
+      }
+     ],
+     "attach_logfile": true,
+     "trigger_cooldown": 11,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 3,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "container_action": "stop@x",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "title_template": "T {{ a }}",
+       "buffer": {
+        "seconds": 5,
+        "mode": "all"
+       },
+       "keyword": "two"
+      },
+      {
+       "trigger_on": {
+        "count": 5,
+        "timeframe": 60
+       },
+       "container_action": "restart",
+       "regex": "r.*x"
+      },
+      {
+       "ignore_keywords": [
+        {
+         "keyword": "z"
+        }
+       ],
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "keyword": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ten"
+      },
+      {
+       "keyword": "k1"
+      },
+      {
+       "keyword": "k2"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "alone",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "k1, k2",
+      "loggifly.ignore_keywords": "i1,i2",
+      "loggifly.keywords.10": "ten",
+      "loggifly.keywords.2": "two",
+      "loggifly.keywords.2.title_template": "T {{ a }}",
+      "loggifly.keywords.2.buffer.seconds": "5",
+      "loggifly.keywords.2.buffer.mode": "all",
+      "loggifly.keywords.3.regex": "r.*x",
+      "loggifly.keywords.3.trigger_on.count": "5",
+      "loggifly.keywords.3.trigger_on.timeframe": "60",
+      "loggifly.keywords.3.container_action": "restart",
+      "loggifly.keywords.4.all_of": "a,b",
+      "loggifly.keywords.4.ignore_keywords": "z",
+      "loggifly.container_events": "oom,die",
+      "loggifly.container_events.0.event": "crash",
+      "loggifly.container_events.0.container_action": "stop@x",
+      "loggifly.container_events.1": "start",
+      "loggifly.ntfy_priority": "4",
+      "loggifly.attach_logfile": "True",
+      "loggifly.buffer.seconds": "3",
+      "loggifly.trigger_cooldown": "11",
+      "loggifly.unknown": "x",
+      "other": "y",
+      "loggifly.ignore_config": "true"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 4,
+     "ignore_keywords": [
+      {
+       "keyword": "i1"
+      },
+      {
+       "keyword": "i2"
+      }
+     ],
+     "attach_logfile": true,
+     "trigger_cooldown": 11,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 3,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "container_action": "stop@x",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "oom"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "title_template": "T {{ a }}",
+       "buffer": {
+        "seconds": 5,
+        "mode": "all"
+       },
+       "keyword": "two"
+      },
+      {
+       "trigger_on": {
+        "count": 5,
+        "timeframe": 60
+       },
+       "container_action": "restart",
+       "regex": "r.*x"
+      },
+      {
+       "ignore_keywords": [
+        {
+         "keyword": "z"
+        }
+       ],
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "keyword": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ten"
+      },
+      {
+       "keyword": "k1"
+      },
+      {
+       "keyword": "k2"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {
+      "loggifly.monitor": "false"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {
+      "loggifly.keywords": "q"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ x }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 99,
+     "container_action_cooldown": 60,
+     "attachment_lines": 50,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "grp"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ingrp"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "k1, k2",
+      "loggifly.ignore_keywords": "i1,i2",
+      "loggifly.keywords.10": "ten",
+      "loggifly.keywords.2": "two",
+      "loggifly.keywords.2.title_template": "T {{ a }}",
+      "loggifly.keywords.2.buffer.seconds": "5",
+      "loggifly.keywords.2.buffer.mode": "all",
+      "loggifly.keywords.3.regex": "r.*x",
+      "loggifly.keywords.3.trigger_on.count": "5",
+      "loggifly.keywords.3.trigger_on.timeframe": "60",
+      "loggifly.keywords.3.container_action": "restart",
+      "loggifly.keywords.4.all_of": "a,b",
+      "loggifly.keywords.4.ignore_keywords": "z",
+      "loggifly.container_events": "oom,die",
+      "loggifly.container_events.0.event": "crash",
+      "loggifly.container_events.0.container_action": "stop@x",
+      "loggifly.container_events.1": "start",
+      "loggifly.ntfy_priority": "4",
+      "loggifly.attach_logfile": "True",
+      "loggifly.buffer.seconds": "3",
+      "loggifly.trigger_cooldown": "11",
+      "loggifly.unknown": "x",
+      "other": "y"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "k1, k2",
+      "loggifly.ignore_keywords": "i1,i2",
+      "loggifly.keywords.10": "ten",
+      "loggifly.keywords.2": "two",
+      "loggifly.keywords.2.title_template": "T {{ a }}",
+      "loggifly.keywords.2.buffer.seconds": "5",
+      "loggifly.keywords.2.buffer.mode": "all",
+      "loggifly.keywords.3.regex": "r.*x",
+      "loggifly.keywords.3.trigger_on.count": "5",
+      "loggifly.keywords.3.trigger_on.timeframe": "60",
+      "loggifly.keywords.3.container_action": "restart",
+      "loggifly.keywords.4.all_of": "a,b",
+      "loggifly.keywords.4.ignore_keywords": "z",
+      "loggifly.container_events": "oom,die",
+      "loggifly.container_events.0.event": "crash",
+      "loggifly.container_events.0.container_action": "stop@x",
+      "loggifly.container_events.1": "start",
+      "loggifly.ntfy_priority": "4",
+      "loggifly.attach_logfile": "True",
+      "loggifly.buffer.seconds": "3",
+      "loggifly.trigger_cooldown": "11",
+      "loggifly.unknown": "x",
+      "other": "y",
+      "loggifly.ignore_config": "true"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 4,
+     "ignore_keywords": [
+      {
+       "keyword": "i1"
+      },
+      {
+       "keyword": "i2"
+      }
+     ],
+     "attach_logfile": true,
+     "trigger_cooldown": 11,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 3,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "container_action": "stop@x",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "oom"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "title_template": "T {{ a }}",
+       "buffer": {
+        "seconds": 5,
+        "mode": "all"
+       },
+       "keyword": "two"
+      },
+      {
+       "trigger_on": {
+        "count": 5,
+        "timeframe": 60
+       },
+       "container_action": "restart",
+       "regex": "r.*x"
+      },
+      {
+       "ignore_keywords": [
+        {
+         "keyword": "z"
+        }
+       ],
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "keyword": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ten"
+      },
+      {
+       "keyword": "k1"
+      },
+      {
+       "keyword": "k2"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords.0.regex": "("
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ x }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 99,
+     "container_action_cooldown": 60,
+     "attachment_lines": 50,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "oom"
+      },
+      {
+       "container_action": "restart",
+       "event": "crash"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "src"
+      },
+      {
+       "keyword": "grp"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ingrp"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "z",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords.0.foo": "x"
+     },
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "w.1",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "ct"
+     },
+     "service": "web",
+     "stack": "prod",
+     "service_labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords": "svc"
+     }
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 5,
+     "ntfy_headers": {
+      "A": "1",
+      "B": "2"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 7,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "container_action": "restart@db",
+       "keyword": "s"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "svc"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "w.1",
+     "labels": {
+      "loggifly.monitor": "true",
+      "loggifly.keywords.0": "ct",
+      "loggifly.keywords.0.container_action": "restart"
+     },
+     "service": "web",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": 5,
+     "ntfy_headers": {
+      "A": "1",
+      "B": "2"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "debug"
+      },
+      {
+       "regex": "^x"
+      }
+     ],
+     "attach_logfile": false,
+     "trigger_cooldown": 7,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "buffer": {
+      "seconds": 5,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [],
+     "keywords": [
+      {
+       "container_action": "restart@db",
+       "keyword": "s"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "w.1",
+     "labels": {},
+     "service": "web",
+     "stack": "prod",
+     "service_labels": {
+      "loggifly.monitor": "false"
+     }
+    },
+    "host": "h1",
+    "target": null
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": true,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "env only",
+  "yaml": "",
+  "env": {
+   "CONTAINERS": "web-*, api",
+   "GLOBAL_KEYWORDS": "error, fatal",
+   "CONTAINERS_KEYWORDS": "ck",
+   "CONTAINERS_CONTAINER_EVENTS": "die,oom",
+   "CONTAINERS_NEVER_MONITOR": "web-2",
+   "NTFY_URL": "http://n",
+   "NTFY_TOPIC": "t",
+   "NTFY_TOKEN": "tok",
+   "NTFY_PRIORITY": "high",
+   "APPRISE_URL": "pover://a@b",
+   "WEBHOOK_URL": "http://w",
+   "TRIGGER_COOLDOWN": "9",
+   "ATTACH_LOGFILE": "true",
+   "IGNORE_KEYWORDS": "ig1,ig2",
+   "BUFFER_SECONDS": "4",
+   "BUFFER_MODE": "all",
+   "MULTI_LINE_ENTRIES": "false",
+   "SYSTEM_NOTIFICATIONS_START": "false",
+   "LOG_LEVEL": "DEBUG",
+   "MAX_MESSAGE_LENGTH": "100",
+   "TITLE_TEMPLATE": "{{ keyword }}"
+  },
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 9,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 4,
+      "mode": "all"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-2",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 9,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 4,
+      "mode": "all"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-a-x",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 9,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 4,
+      "mode": "all"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "api",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 9,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 4,
+      "mode": "all"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zzz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "WEB-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "x-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   }
+  ],
+  "notifications": {
+   "ntfy": {
+    "url": "http://n",
+    "topic": "t",
+    "token": "tok",
+    "priority": "high",
+    "tags": "kite,mag"
+   },
+   "apprise": {
+    "url": "pover://a@b"
+   },
+   "webhook": {
+    "url": "http://w"
+   }
+  },
+  "settings": {
+   "log_level": "DEBUG",
+   "multi_line_entries": false,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 100,
+   "system_notifications": {
+    "start": false,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "env over file",
+  "yaml": "\nglobal:\n  keywords: [critical, {keyword: glob, ntfy_topic: g}]\n  defaults:\n    ignore_keywords: [debug, {regex: \"^x\"}]\n    trigger_cooldown: 7\n    ntfy_headers: {A: \"1\", B: \"2\"}\n    buffer: {seconds: 5, mode: all, max_lines: 9}\n    webhook_headers: {W: x}\ncontainers:\n  never_monitor: {container_names: [secret*]}\n  keywords: [src]\n  container_events: [oom, {event: crash, container_action: restart}]\n  defaults:\n    trigger_cooldown: 3\n    ignore_keywords: [trace]\n    ntfy_headers: {B: \"3\"}\n    ntfy_actions: [{action: view, label: a, url: http://a}]\n  rules:\n    - container_name: web-*\n      ntfy_topic: one\n      keywords: [dup, {regex: \"a(?P<n>b)\", hide_full_regex: yes}]\n      ntfy_actions: [{action: view, label: b, url: http://b}]\n    - id: two\n      match: {include: {container_names: [\"*-1\", \"web-[ab]\"]}, exclude: {container_names: [\"*-x\"]}}\n      ntfy_topic: two\n      buffer: {seconds: 1}\n      keywords: [dup, {all_of: [a, {regex: b}], trigger_on: {count: 3, timeframe: 10}}]\n      container_events: [die]\n    - container_name: web-1\n      enabled: false\n      ntfy_topic: never\n    - container_name: \"*\"\n      scope: {hosts: [other]}\n      ntfy_topic: other\n  groups:\n    - scope: {hosts: [h*]}\n      never_monitor: {container_names: [web-2]}\n      defaults: {trigger_cooldown: 99, attach_logfile: true, title_template: \"{{ x }}\"}\n      keywords: [grp]\n      container_events: [start]\n      rules:\n        - container_name: web-1\n          keywords: [ingrp]\n        - container_name: web-2\n        - {container_name: web-1, attachment_lines: 50}\n    - rules: [{container_name: api, olivetin_url: http://o, keywords: [{keyword: k, olivetin_action_id: 12, olivetin_actions: [{id: x, arguments: [{name: n, value: 5}]}]}]}]\nswarm:\n  never_monitor: {stack_names: [dev*], service_names: [bad]}\n  defaults: {merge_matches: true}\n  rules:\n    - {service_name: \"web*\", keywords: [{keyword: s, container_action: restart@db}]}\n    - {match: {include: {service_names: [\"*\"], stack_names: [prod]}, exclude: {service_names: [nope]}}, ntfy_priority: 5}\n",
+  "env": {
+   "CONTAINERS": "web-*, api",
+   "GLOBAL_KEYWORDS": "error, fatal",
+   "CONTAINERS_KEYWORDS": "ck",
+   "CONTAINERS_CONTAINER_EVENTS": "die,oom",
+   "CONTAINERS_NEVER_MONITOR": "web-2",
+   "NTFY_URL": "http://n",
+   "NTFY_TOPIC": "t",
+   "NTFY_TOKEN": "tok",
+   "NTFY_PRIORITY": "high",
+   "APPRISE_URL": "pover://a@b",
+   "WEBHOOK_URL": "http://w",
+   "TRIGGER_COOLDOWN": "9",
+   "ATTACH_LOGFILE": "true",
+   "IGNORE_KEYWORDS": "ig1,ig2",
+   "BUFFER_SECONDS": "4",
+   "BUFFER_MODE": "all",
+   "MULTI_LINE_ENTRIES": "false",
+   "SYSTEM_NOTIFICATIONS_START": "false",
+   "LOG_LEVEL": "DEBUG",
+   "MAX_MESSAGE_LENGTH": "100",
+   "TITLE_TEMPLATE": "{{ keyword }}"
+  },
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ x }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 99,
+     "container_action_cooldown": 60,
+     "attachment_lines": 50,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      },
+      {
+       "event": "start"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "grp"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "ingrp"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-2",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "web-a-x",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "one",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      },
+      {
+       "action": "view",
+       "label": "b",
+       "url": "http://b",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 4,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "hide_full_regex": true,
+       "regex": "a(?P<n>b)"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "api",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "olivetin_url": "http://o",
+     "attach_logfile": true,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 4,
+      "mode": "all",
+      "max_lines": 9
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "olivetin_actions": [
+        {
+         "id": "x",
+         "arguments": [
+          {
+           "name": "n",
+           "value": "5"
+          }
+         ]
+        },
+        {
+         "id": "12"
+        }
+       ],
+       "keyword": "k"
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zzz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "WEB-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   },
+   {
+    "container": {
+     "name": "x-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "two",
+     "ntfy_actions": [
+      {
+       "action": "view",
+       "label": "a",
+       "url": "http://a",
+       "clear": false
+      }
+     ],
+     "ntfy_headers": {
+      "B": "3",
+      "A": "1"
+     },
+     "webhook_headers": {
+      "W": "x"
+     },
+     "ignore_keywords": [
+      {
+       "keyword": "ig1"
+      },
+      {
+       "keyword": "ig2"
+      },
+      {
+       "keyword": "trace"
+      }
+     ],
+     "title_template": "{{ keyword }}",
+     "attach_logfile": true,
+     "trigger_cooldown": 3,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "buffer": {
+      "seconds": 1,
+      "mode": "matching"
+     },
+     "container_events": [
+      {
+       "event": "die"
+      },
+      {
+       "event": "oom"
+      },
+      {
+       "event": "die"
+      }
+     ],
+     "keywords": [
+      {
+       "keyword": "ck"
+      },
+      {
+       "keyword": "dup"
+      },
+      {
+       "trigger_on": {
+        "count": 3,
+        "timeframe": 10
+       },
+       "all_of": [
+        {
+         "keyword": "a"
+        },
+        {
+         "regex": "b"
+        }
+       ]
+      },
+      {
+       "keyword": "critical"
+      },
+      {
+       "ntfy_topic": "g",
+       "keyword": "glob"
+      },
+      {
+       "keyword": "error"
+      },
+      {
+       "keyword": "fatal"
+      }
+     ]
+    }
+   }
+  ],
+  "notifications": {
+   "ntfy": {
+    "url": "http://n",
+    "topic": "t",
+    "token": "tok",
+    "priority": "high",
+    "tags": "kite,mag"
+   },
+   "apprise": {
+    "url": "pover://a@b"
+   },
+   "webhook": {
+    "url": "http://w"
+   }
+  },
+  "settings": {
+   "log_level": "DEBUG",
+   "multi_line_entries": false,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 100,
+   "system_notifications": {
+    "start": false,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "env prefix",
+  "yaml": "",
+  "env": {
+   "LOGGIFLY_CONTAINERS": "api",
+   "CONTAINERS": "zzz",
+   "LOGGIFLY_GLOBAL_KEYWORDS": "",
+   "GLOBAL_KEYWORDS": "x",
+   "SYSTEM_NOTIFICATIONS": "false"
+  },
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "web-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-2",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "web-a-x",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "api",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": []
+    }
+   },
+   {
+    "container": {
+     "name": "secret1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "zzz",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "WEB-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "x-1",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": false
+  }
+ },
+ {
+  "name": "env swarm",
+  "yaml": "swarm: {rules: [{service_name: q, keywords: [a]}]}",
+  "env": {
+   "SWARM_KEYWORDS": "sk",
+   "SWARM_STACKS_NEVER_MONITOR": "dev1"
+  },
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "web.1.t",
+     "labels": {},
+     "service": "web",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "a.1.t",
+     "labels": {},
+     "service": "a",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "nope.1.t",
+     "labels": {},
+     "service": "nope",
+     "stack": "prod",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "w.1.t",
+     "labels": {},
+     "service": "web2",
+     "stack": "dev1",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "bad.1",
+     "labels": {},
+     "service": "bad",
+     "stack": "s",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   },
+   {
+    "container": {
+     "name": "q.1",
+     "labels": {},
+     "service": "q",
+     "stack": "s",
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "sk"
+      },
+      {
+       "keyword": "a"
+      }
+     ]
+    }
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": true,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "bad: unknown root",
+  "yaml": "foo: 1",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: unknown rule field",
+  "yaml": "containers: {rules: [{container_name: a, foo: 1}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: v3",
+  "yaml": "version: 3",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: two kinds",
+  "yaml": "containers: {rules: [{container_name: a, keywords: [{keyword: a, regex: b}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: bad regex",
+  "yaml": "containers: {rules: [{container_name: a, keywords: [{regex: '('}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: bad event",
+  "yaml": "containers: {rules: [{container_name: a, container_events: [boom]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: bad action",
+  "yaml": "containers: {rules: [{container_name: a, keywords: [{keyword: a, container_action: kill}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: swarm bare action",
+  "yaml": "swarm: {rules: [{service_name: a, keywords: [{keyword: a, container_action: restart}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: no match",
+  "yaml": "containers: {rules: [{keywords: [a]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: both match",
+  "yaml": "containers: {rules: [{container_name: a, match: {include: {container_names: [a]}}}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: empty group",
+  "yaml": "containers: {groups: [{keywords: [a]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: dup id",
+  "yaml": "containers: {rules: [{id: x, container_name: a},{id: x, container_name: b}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: prio",
+  "yaml": "containers: {rules: [{container_name: a, ntfy_priority: 9}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: trigger_on",
+  "yaml": "containers: {rules: [{container_name: a, keywords: [{keyword: a, trigger_on: {count: 1, timeframe: 1}}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: trigger_on2",
+  "yaml": "containers: {rules: [{container_name: a, keywords: [{keyword: a, trigger_on: {count: 2}}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: buffer",
+  "yaml": "containers: {rules: [{container_name: a, buffer: {mode: all}}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: cooldown",
+  "yaml": "containers: {rules: [{container_name: a, container_action_cooldown: 5}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: ntfy no topic",
+  "yaml": "notifications: {ntfy: {url: http://a}}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: ntfy action",
+  "yaml": "containers: {rules: [{container_name: a, ntfy_actions: [{action: view, label: x}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: 4 actions",
+  "yaml": "containers: {rules: [{container_name: a, ntfy_actions: [{action: view, label: x, url: u},{action: view, label: x, url: u},{action: view, label: x, url: u},{action: view, label: x, url: u}]}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: bool",
+  "yaml": "containers: {rules: [{container_name: a, attach_logfile: maybe}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "bad: int",
+  "yaml": "containers: {rules: [{container_name: a, trigger_cooldown: abc}]}",
+  "env": {},
+  "error": true,
+  "results": [],
+  "notifications": null,
+  "settings": null
+ },
+ {
+  "name": "ok: priority name",
+  "yaml": "containers: {rules: [{container_name: a, ntfy_priority: max}]}",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_priority": "max",
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": []
+    }
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": true,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "ok: bools",
+  "yaml": "containers: {rules: [{container_name: a, attach_logfile: 'on', merge_matches: 1, hide_full_regex: no}]}",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "attach_logfile": true,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": true,
+     "container_events": [],
+     "keywords": []
+    }
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": true,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "ok: numbers",
+  "yaml": "containers: {rules: [{container_name: a, keywords: [404, 1.5, {keyword: 500}], ntfy_topic: 12}]}",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": {
+     "ntfy_topic": "12",
+     "attach_logfile": false,
+     "trigger_cooldown": 0,
+     "container_action_cooldown": 60,
+     "attachment_lines": 20,
+     "hide_full_regex": false,
+     "regex_case_sensitive": true,
+     "disable_trigger_notifications": false,
+     "merge_matches": false,
+     "container_events": [],
+     "keywords": [
+      {
+       "keyword": "404"
+      },
+      {
+       "keyword": "1.5"
+      },
+      {
+       "keyword": "500"
+      }
+     ]
+    }
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": true,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ },
+ {
+  "name": "ok: sys bool",
+  "yaml": "settings: {system_notifications: false}",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": false,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": false
+  }
+ },
+ {
+  "name": "ok: sys dict",
+  "yaml": "settings: {system_notifications: {start: false}, compact_summary_message: true}",
+  "env": {},
+  "error": false,
+  "results": [
+   {
+    "container": {
+     "name": "a",
+     "labels": {},
+     "service": null,
+     "stack": null,
+     "service_labels": {}
+    },
+    "host": "h1",
+    "target": null
+   }
+  ],
+  "notifications": {},
+  "settings": {
+   "log_level": "INFO",
+   "multi_line_entries": true,
+   "compact_summary_message": true,
+   "reload_config": true,
+   "max_message_length": 20000,
+   "system_notifications": {
+    "start": false,
+    "shutdown": true,
+    "config_reload": true,
+    "monitor_event": true
+   }
+  }
+ }
+]

@@ -1,0 +1,2538 @@
+[
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/phone",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "phone"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/phone/tab-1/",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "phone,tab-1"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/phone?priority=high",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "1",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "phone"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=emergency",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "2",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "retry": "900",
+    "expire": "3600",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=2&retry=60&expire=120",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "2",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "retry": "900",
+    "expire": "120",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=2&interval=60&expire=120",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "2",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "retry": "60",
+    "expire": "120",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=-2&sound=cosmic",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "-2",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "cosmic",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=low",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "-2",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=1",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "1",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=normal&url=https%3A%2F%2Fx.y%2Fz&url_title=My+link",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "url": "https://x.y/z",
+    "url_title": "My+link",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/#gggggggggggggggggggggggggggggg",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "gggggggggggggggggggggggggggggg"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/phone/%23gggggggggggggggggggggggggggggg",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "gggggggggggggggggggggggggggggg"
+   },
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "phone"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?to=phone,tab",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "phone,tab"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?format=html",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "html": "1",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?format=markdown",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?overflow=split",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?overflow=truncate",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?overflow=upstream",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "POVER://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?PRIORITY=high",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "1",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=foo",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?sound=foo",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "foo",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "pover://@tttttttttttttttttttttttttttttt",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "pover://tttttttttttttttttttttttttttttt",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=2&interval=5",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=2&expire=99999",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt/bad device!",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "bad"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?priority=moderate",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "-1",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt, pover://gggggggggggggggggggggggggggggg@tttttttttttttttttttttttttttttt/x",
+  "ok": true,
+  "targets": 2,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "gggggggggggggggggggggggggggggg",
+    "device": "x"
+   },
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt pover://gggggggggggggggggggggggggggggg@tttttttttttttttttttttttttttttt",
+  "ok": true,
+  "targets": 2,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "gggggggggggggggggggggggggggggg",
+    "device": "ALL_DEVICES"
+   },
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?url=http://a.b/c&sound=siren",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "Title",
+    "message": "Body line",
+    "sound": "siren",
+    "url": "http://a.b/c",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": []
+ },
+ {
+  "url": "mailto://bob:pw@gmail.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "bob@gmail.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "bob@gmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@gmail.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "bob@gmail.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "bob@gmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@gmail.com/alice@example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "alice@example.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "alice@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@gmail.com?to=alice@example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "alice@example.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "alice@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@gmail.com/a@x.fr/b@y.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "a@x.fr"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "a@x.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     },
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "b@y.fr"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "b@y.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?smtp=smtp.example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com:465?smtp=smtp.example.com&mode=ssl",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.example.com",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?mode=ssl",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 25,
+    "mode": "insecure",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@example.com:2525",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 2525,
+    "mode": "insecure",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://example.com?from=a@example.com&to=b@example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 25,
+    "mode": "insecure",
+    "login": null,
+    "mails": [
+     {
+      "sender": "a@example.com",
+      "to": [
+       "b@example.com"
+      ],
+      "h_from": "a@example.com",
+      "h_to": "b@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://localhost?from=a@b.fr&to=c@d.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "localhost",
+    "port": 25,
+    "mode": "insecure",
+    "login": null,
+    "mails": [
+     {
+      "sender": "a@b.fr",
+      "to": [
+       "c@d.fr"
+      ],
+      "h_from": "a@b.fr",
+      "h_to": "c@d.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://192.168.1.5:1025?from=a@b.fr&to=c@d.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "192.168.1.5",
+    "port": 1025,
+    "mode": "insecure",
+    "login": null,
+    "mails": [
+     {
+      "sender": "a@b.fr",
+      "to": [
+       "c@d.fr"
+      ],
+      "h_from": "a@b.fr",
+      "h_to": "c@d.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://smtp.example.com?user=bob%40example.com&pass=p%40ss&from=bob@example.com&to=c@d.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@example.com",
+     "p@ss"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "c@d.fr"
+      ],
+      "h_from": "bob@example.com",
+      "h_to": "c@d.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://smtp.example.com:587?user=bob&pass=pw&from=bob@example.com&to=c@d.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "c@d.fr"
+      ],
+      "h_from": "bob@example.com",
+      "h_to": "c@d.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob%40example.com:pw@smtp.example.com/c@d.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@example.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@smtp.example.com",
+      "to": [
+       "c@d.fr"
+      ],
+      "h_from": "Apprise <bob@smtp.example.com>",
+      "h_to": "c@d.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:p%40s%2Fs@example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "p@s/s"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?from=Alerts",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Alerts <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?from=Alerts%20%3Calerts@example.com%3E",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "alerts@example.com",
+      "to": [
+       "alerts@example.com"
+      ],
+      "h_from": "Alerts <alerts@example.com>",
+      "h_to": "alerts@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?name=Alerts",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Alerts <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?from=noreply@example.com&name=Al",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "noreply@example.com",
+      "to": [
+       "noreply@example.com"
+      ],
+      "h_from": "Al <noreply@example.com>",
+      "h_to": "noreply@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?cc=c1@x.fr,c2@x.fr&bcc=b1@x.fr&to=t1@x.fr,t2@x.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "b1@x.fr",
+       "c1@x.fr",
+       "c2@x.fr",
+       "t1@x.fr"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "t1@x.fr",
+      "h_cc": "c2@x.fr, c1@x.fr",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     },
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "b1@x.fr",
+       "c1@x.fr",
+       "c2@x.fr",
+       "t2@x.fr"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "t2@x.fr",
+      "h_cc": "c2@x.fr, c1@x.fr",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?reply=r@x.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "r@x.fr",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?to=Alice%20%3Calice@x.fr%3E",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "alice@x.fr"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "Alice <alice@x.fr>",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@yahoo.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.mail.yahoo.com",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob@yahoo.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@yahoo.com",
+      "to": [
+       "bob@yahoo.com"
+      ],
+      "h_from": "Apprise <bob@yahoo.com>",
+      "h_to": "bob@yahoo.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@outlook.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.outlook.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@outlook.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@outlook.com",
+      "to": [
+       "bob@outlook.com"
+      ],
+      "h_from": "Apprise <bob@outlook.com>",
+      "h_to": "bob@outlook.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@hotmail.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp-mail.outlook.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@hotmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@hotmail.com",
+      "to": [
+       "bob@hotmail.com"
+      ],
+      "h_from": "Apprise <bob@hotmail.com>",
+      "h_to": "bob@hotmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@live.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp-mail.outlook.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@live.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@live.com",
+      "to": [
+       "bob@live.com"
+      ],
+      "h_from": "Apprise <bob@live.com>",
+      "h_to": "bob@live.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@fastmail.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.fastmail.com",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob@fastmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@fastmail.com",
+      "to": [
+       "bob@fastmail.com"
+      ],
+      "h_from": "Apprise <bob@fastmail.com>",
+      "h_to": "bob@fastmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@zoho.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.zoho.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@zoho.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@zoho.com",
+      "to": [
+       "bob@zoho.com"
+      ],
+      "h_from": "Apprise <bob@zoho.com>",
+      "h_to": "bob@zoho.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@yandex.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.yandex.ru",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@yandex.com",
+      "to": [
+       "bob@yandex.com"
+      ],
+      "h_from": "Apprise <bob@yandex.com>",
+      "h_to": "bob@yandex.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@gmx.de",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "mail.gmx.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmx.de",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmx.de",
+      "to": [
+       "bob@gmx.de"
+      ],
+      "h_from": "Apprise <bob@gmx.de>",
+      "h_to": "bob@gmx.de",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@gmx.net",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "mail.gmx.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmx.net",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmx.net",
+      "to": [
+       "bob@gmx.net"
+      ],
+      "h_from": "Apprise <bob@gmx.net>",
+      "h_to": "bob@gmx.net",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@163.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.163.com",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob@163.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@163.com",
+      "to": [
+       "bob@163.com"
+      ],
+      "h_from": "Apprise <bob@163.com>",
+      "h_to": "bob@163.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@qq.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.qq.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@qq.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@qq.com",
+      "to": [
+       "bob@qq.com"
+      ],
+      "h_from": "Apprise <bob@qq.com>",
+      "h_to": "bob@qq.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@foxmail.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.qq.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@foxmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@foxmail.com",
+      "to": [
+       "bob@foxmail.com"
+      ],
+      "h_from": "Apprise <bob@foxmail.com>",
+      "h_to": "bob@foxmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@comcast.net",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.comcast.net",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob@comcast.net",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@comcast.net",
+      "to": [
+       "bob@comcast.net"
+      ],
+      "h_from": "Apprise <bob@comcast.net>",
+      "h_to": "bob@comcast.net",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@office365.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.office365.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@office365.com",
+      "to": [
+       "bob@office365.com"
+      ],
+      "h_from": "Apprise <bob@office365.com>",
+      "h_to": "bob@office365.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@sendgrid.com?from=x@y.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.sendgrid.net",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "x@y.fr",
+      "to": [
+       "x@y.fr"
+      ],
+      "h_from": "x@y.fr",
+      "h_to": "x@y.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@yahoo.ca",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.mail.yahoo.com",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob@yahoo.ca",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@yahoo.ca",
+      "to": [
+       "bob@yahoo.ca"
+      ],
+      "h_from": "Apprise <bob@yahoo.ca>",
+      "h_to": "bob@yahoo.ca",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@yandex.ru",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.yandex.ru",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@yandex.ru",
+      "to": [
+       "bob@yandex.ru"
+      ],
+      "h_from": "Apprise <bob@yandex.ru>",
+      "h_to": "bob@yandex.ru",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@googlemail.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "googlemail.com",
+    "port": 25,
+    "mode": "insecure",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@googlemail.com",
+      "to": [
+       "bob@googlemail.com"
+      ],
+      "h_from": "Apprise <bob@googlemail.com>",
+      "h_to": "bob@googlemail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://_?user=bob@gmail.com&pass=pw",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "gmail.com",
+    "port": 25,
+    "mode": "insecure",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "bob@gmail.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "bob@gmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://_?user=bob@example.com&pass=pw",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@example.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://_?user=bob@example.com&pass=pw&smtp=mail.example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "mail.example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@example.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?mode=insecure",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 25,
+    "mode": "insecure",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?mode=starttls",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@example.com?mode=starttls",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@example.com?mode=foo",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?verify=no",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@free.fr?smtp=smtp.free.fr&mode=ssl",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.free.fr",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@free.fr",
+      "to": [
+       "bob@free.fr"
+      ],
+      "h_from": "Apprise <bob@free.fr>",
+      "h_to": "bob@free.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@orange.fr:465?smtp=smtp.orange.fr&mode=ssl",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.orange.fr",
+    "port": 465,
+    "mode": "ssl",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@orange.fr",
+      "to": [
+       "bob@orange.fr"
+      ],
+      "h_from": "Apprise <bob@orange.fr>",
+      "h_to": "bob@orange.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "mailto://bob@",
+  "ok": false,
+  "targets": 0,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?to=not-an-email",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": []
+ },
+ {
+  "url": "mailtos://bob:pw@gmail.com?smtp=relay.lan",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "relay.lan",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "bob@gmail.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "bob@gmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://bob:pw@gmail.com:2525",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "smtp.gmail.com",
+    "port": 2525,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "bob@gmail.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "bob@gmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com/a@x.fr?to=b@x.fr",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "a@x.fr"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "a@x.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     },
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "b@x.fr"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "b@x.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@example.com?+X-Tag=1",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@example.com",
+      "to": [
+       "bob@example.com"
+      ],
+      "h_from": "Apprise <bob@example.com>",
+      "h_to": "bob@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": "1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailto://relay.lan:25?from=a@b.fr&to=c@d.fr&mode=insecure",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "relay.lan",
+    "port": 25,
+    "mode": "insecure",
+    "login": null,
+    "mails": [
+     {
+      "sender": "a@b.fr",
+      "to": [
+       "c@d.fr"
+      ],
+      "h_from": "a@b.fr",
+      "h_to": "c@d.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob+tag:pw@example.com",
+  "ok": true,
+  "targets": 1,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "example.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob+tag",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob+tag@example.com",
+      "to": [
+       "bob+tag@example.com"
+      ],
+      "h_from": "Apprise <bob+tag@example.com>",
+      "h_to": "bob+tag@example.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "mailtos://bob:pw@gmail.com, mailtos://al:pw@gmx.com?to=x@y.fr,z@y.fr",
+  "ok": true,
+  "targets": 2,
+  "posts": [],
+  "smtp": [
+   {
+    "host": "mail.gmx.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "al@gmx.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "al@gmx.com",
+      "to": [
+       "x@y.fr"
+      ],
+      "h_from": "Apprise <al@gmx.com>",
+      "h_to": "x@y.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     },
+     {
+      "sender": "al@gmx.com",
+      "to": [
+       "z@y.fr"
+      ],
+      "h_from": "Apprise <al@gmx.com>",
+      "h_to": "z@y.fr",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   },
+   {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "mode": "starttls",
+    "login": [
+     "bob@gmail.com",
+     "pw"
+    ],
+    "mails": [
+     {
+      "sender": "bob@gmail.com",
+      "to": [
+       "bob@gmail.com"
+      ],
+      "h_from": "Apprise <bob@gmail.com>",
+      "h_to": "bob@gmail.com",
+      "h_cc": "",
+      "h_reply": "",
+      "subject": "Title",
+      "tag": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "message": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149 word150 word151 word152 word153 word154 word155 word156 word157 word158 word159 word160 word161 word162 word163 word164 word165 word166 word167 word168 word169 word170 word171 word172 word173 word174 word175 word176 word177 word178 word179 word180 word181 word182 word183 word184 word185 word186 word187 word188 word189 word190 word191 word192 word193 word194 word195 word196 word197 word198 word199 word200 word201 word202 word203 word204 word205 word206 word207 word208 word209 word210 word211 word212 word213 word214 word215 word216 word217 word218 word219 word220 word221 word222 word223 word224 word225 word226 word227 word228 word229 word230 word231 word232 word233 word234 word235 word236 word237 word238 word239 word240 word241 word242 word243 word244 word245 word246 word247 word248 word249 word250 word251 word252 word253 word254 word255 word256 word257 word258 word259 word260 word261 word262 word263 word264 word265 word266 word267 word268 word269 word270 word271 word272 word273 word274 word275 word276 word277 word278 word279 word280 word281 word282 word283 word284 word285 word286 word287 word288 word289 word290 word291 word292 word293 word294 word295 word296 word297 word298 word299 word300 word301 word302 word303 word304 word305 word306 word307 word308 word309 word310 word311 word312 word313 word314 word315 word316 word317 word318 word319 word320 word321 word322 word323 word324 word325 word326 word327 word328 word329 word330 word331 word332 word333 word334 word335 word336 word337 word338 word339 word340 word341 word342 word343 word344 word345 word346 word347 word348 word349 word350 word351 word352 word353 word354 word355 word356 word357 word358 word359 word360 word361 word362 word363 word364 word365 word366 word367 word368 word369 word370 word371 word372 word373 word374 word375 word376 word377 word378 word379 word380 word381 word382 word383 word384 word385 word386 word387 word388 word389 word390 word391 word392 word393 word394 word395 word396 word397 word398 word399",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": [],
+  "long": true
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?overflow=split",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT [1/4]",
+    "message": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   },
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT [2/4]",
+    "message": "word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149 word150 word151 word152 word153 word154 word155 word156 word157 word158 word159 word160 word161 word162 word163 word164 word165 word166 word167 word168 word169 word170 word171 word172 word173 word174 word175 word176 word177 word178 word179 word180 word181 word182 word183 word184 word185 word186 word187 word188 word189 word190 word191 word192 word193 word194 word195 word196 word197 word198 word199 word200 word201 word202 word203 word204 word205 word206 word207 word208 word209 word210 word211 word212 word213 word214 word215 word216 word217 word218 word219 word220 word221 word222 word223 word224 word225 word226 word227 word228 word229 word230 word231 word232 word233 word234 word235 word236 word237 word238 word239 word240 word241 word242 word243 word244 word245 word246 word247 word248 word249 word250 word251 word252 word253 word254 word255",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   },
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT [3/4]",
+    "message": "word256 word257 word258 word259 word260 word261 word262 word263 word264 word265 word266 word267 word268 word269 word270 word271 word272 word273 word274 word275 word276 word277 word278 word279 word280 word281 word282 word283 word284 word285 word286 word287 word288 word289 word290 word291 word292 word293 word294 word295 word296 word297 word298 word299 word300 word301 word302 word303 word304 word305 word306 word307 word308 word309 word310 word311 word312 word313 word314 word315 word316 word317 word318 word319 word320 word321 word322 word323 word324 word325 word326 word327 word328 word329 word330 word331 word332 word333 word334 word335 word336 word337 word338 word339 word340 word341 word342 word343 word344 word345 word346 word347 word348 word349 word350 word351 word352 word353 word354 word355 word356 word357 word358 word359 word360 word361 word362 word363 word364 word365 word366 word367 word368 word369 word370 word371 word372 word373 word374 word375 word376 word377 word378 word379 word380 word381 word382 word383",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   },
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT [4/4]",
+    "message": "word384 word385 word386 word387 word388 word389 word390 word391 word392 word393 word394 word395 word396 word397 word398 word399",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": [],
+  "long": true
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?overflow=truncate",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "message": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": [],
+  "long": true
+ },
+ {
+  "url": "pover://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@tttttttttttttttttttttttttttttt?overflow=upstream",
+  "ok": true,
+  "targets": 1,
+  "posts": [
+   {
+    "token": "tttttttttttttttttttttttttttttt",
+    "priority": "0",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "message": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149 word150 word151 word152 word153 word154 word155 word156 word157 word158 word159 word160 word161 word162 word163 word164 word165 word166 word167 word168 word169 word170 word171 word172 word173 word174 word175 word176 word177 word178 word179 word180 word181 word182 word183 word184 word185 word186 word187 word188 word189 word190 word191 word192 word193 word194 word195 word196 word197 word198 word199 word200 word201 word202 word203 word204 word205 word206 word207 word208 word209 word210 word211 word212 word213 word214 word215 word216 word217 word218 word219 word220 word221 word222 word223 word224 word225 word226 word227 word228 word229 word230 word231 word232 word233 word234 word235 word236 word237 word238 word239 word240 word241 word242 word243 word244 word245 word246 word247 word248 word249 word250 word251 word252 word253 word254 word255 word256 word257 word258 word259 word260 word261 word262 word263 word264 word265 word266 word267 word268 word269 word270 word271 word272 word273 word274 word275 word276 word277 word278 word279 word280 word281 word282 word283 word284 word285 word286 word287 word288 word289 word290 word291 word292 word293 word294 word295 word296 word297 word298 word299 word300 word301 word302 word303 word304 word305 word306 word307 word308 word309 word310 word311 word312 word313 word314 word315 word316 word317 word318 word319 word320 word321 word322 word323 word324 word325 word326 word327 word328 word329 word330 word331 word332 word333 word334 word335 word336 word337 word338 word339 word340 word341 word342 word343 word344 word345 word346 word347 word348 word349 word350 word351 word352 word353 word354 word355 word356 word357 word358 word359 word360 word361 word362 word363 word364 word365 word366 word367 word368 word369 word370 word371 word372 word373 word374 word375 word376 word377 word378 word379 word380 word381 word382 word383 word384 word385 word386 word387 word388 word389 word390 word391 word392 word393 word394 word395 word396 word397 word398 word399",
+    "sound": "pushover",
+    "user": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "device": "ALL_DEVICES"
+   }
+  ],
+  "smtp": [],
+  "long": true
+ }
+]
