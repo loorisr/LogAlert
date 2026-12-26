@@ -1,8 +1,9 @@
 name: CI
 
 # Nothing runs on ordinary pushes and pull requests:
-# - pushing a tag such as v1.0.0 publishes the image;
-# - the tests are started by hand, from the Actions tab.
+# - started by hand from the Actions tab, it runs the tests, then publishes the
+#   image as "latest";
+# - pushing a tag such as v1.0.0 publishes the image as "1.0.0" and "latest".
 on:
   push:
     tags: ["v*"]
@@ -27,7 +28,9 @@ jobs:
       - run: docker run --rm logalert version
 
   publish:
-    if: github.event_name == 'push'
+    needs: test
+    # The tests are skipped for a tag, but must pass when they run.
+    if: ${{ !cancelled() && needs.test.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -39,6 +42,12 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          version="${GITHUB_SHA::7}"
+          tags=(-t "$image:latest")
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            tags+=(-t "$image:$version")
+          fi
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker build --build-arg VERSION="${GITHUB_REF_NAME#v}" -t "$image:${GITHUB_REF_NAME#v}" -t "$image:latest" .
+          docker build --build-arg VERSION="$version" "${tags[@]}" .
           docker push --all-tags "$image"

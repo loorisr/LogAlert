@@ -133,9 +133,9 @@ go run . help
 ```
 
 Les fichiers `testdata/*.json` contiennent les résultats de LoggiFly 2.2.0 et d'Apprise sur plusieurs
-centaines de cas ; les tests vérifient que LogAlert donne les mêmes. GitHub ne lance rien de lui-même : les
-tests s'y démarrent à la main (onglet Actions), et pousser un tag `v1.2.3` publie
-l'image sur `ghcr.io`.
+centaines de cas ; les tests vérifient que LogAlert donne les mêmes. GitHub ne lance rien de lui-même.
+Démarré à la main (onglet Actions), le workflow passe les tests puis publie l'image `latest` sur
+`ghcr.io` ; pousser un tag `v1.2.3` publie aussi l'image `1.2.3`, sans les tests.
 
 ## Remerciements
 
